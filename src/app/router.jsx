@@ -1,0 +1,47 @@
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
+
+import { AuthenticatedClientGuard, PublicOnlyGuard } from "../features/auth/components/RouteGuards";
+import { DashboardLayout } from "../layouts/DashboardLayout";
+import { ForgotPasswordPage } from "../pages/auth/ForgotPasswordPage";
+import { LoginPage } from "../pages/auth/LoginPage";
+import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
+import { ClientDashboardPage } from "../pages/dashboard/ClientDashboardPage";
+
+function PublicLayout() {
+  return (
+    <PublicOnlyGuard>
+      <Outlet />
+    </PublicOnlyGuard>
+  );
+}
+
+function ClientLayout() {
+  return (
+    <AuthenticatedClientGuard>
+      <DashboardLayout>
+        <Outlet />
+      </DashboardLayout>
+    </AuthenticatedClientGuard>
+  );
+}
+
+export function AppRouter() {
+  return (
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route
+          path="/reset-password/:uid/:token"
+          element={<ResetPasswordPage />}
+        />
+      </Route>
+
+      <Route element={<ClientLayout />}>
+        <Route path="/dashboard" element={<ClientDashboardPage />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}

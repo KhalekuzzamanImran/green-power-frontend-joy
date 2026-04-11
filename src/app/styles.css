@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", "Helvetica Neue", sans-serif;
+  --color-gp-emerald-50: #eefaf3;
+  --color-gp-emerald-100: #e4f7ea;
+  --color-gp-emerald-500: #0c9b48;
+  --color-gp-emerald-600: #05813a;
+  --color-gp-emerald-700: #046d32;
+  --color-gp-slate-950: #0d1624;
+  --color-gp-slate-900: #111c2d;
+  --color-gp-slate-700: #586578;
+  --color-gp-slate-500: #8892a5;
+  --color-gp-slate-300: #cad2dd;
+  --color-gp-slate-100: #eef3f8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-slate-50 font-sans text-slate-900 antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    @apply no-underline;
+  }
+}
+
+@layer components {
+  .login-tech-shell {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(228, 236, 247, 0.94)),
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), rgba(222, 231, 242, 0.72));
+  }
+
+  .login-tech-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 28%),
+      radial-gradient(circle at 18% 42%, rgba(186, 198, 219, 0.22), rgba(186, 198, 219, 0) 24%);
+    pointer-events: none;
+  }
+
+  .login-tech-shell::after {
+    content: "8";
+    position: absolute;
+    left: -2rem;
+    top: -3.5rem;
+    font-size: min(56vw, 42rem);
+    line-height: 1;
+    font-weight: 800;
+    color: rgba(156, 170, 193, 0.11);
+    pointer-events: none;
+  }
+
+  .login-grid-floor {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 36vh;
+    background:
+      linear-gradient(transparent, rgba(191, 207, 228, 0.6)),
+      linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 4%,
+        rgba(255, 255, 255, 0.62) 4.5%,
+        transparent 5%
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.2) 0,
+        rgba(255, 255, 255, 0.2) 2px,
+        transparent 2px,
+        transparent 6rem
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.2) 0,
+        rgba(255, 255, 255, 0.2) 2px,
+        transparent 2px,
+        transparent 4.8rem
+      );
+    transform: perspective(900px) rotateX(76deg);
+    transform-origin: bottom;
+    opacity: 0.65;
+  }
+
+  .loading-spinner {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
