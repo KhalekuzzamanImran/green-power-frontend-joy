@@ -7,12 +7,6 @@ RUN npm ci
 
 COPY . /app
 
-ARG VITE_API_BASE_URL=http://localhost:8100
-ARG VITE_ADMIN_BASE_URL=http://localhost:8100/admin/
-
-ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
-ENV VITE_ADMIN_BASE_URL=${VITE_ADMIN_BASE_URL}
-
 RUN npm run build
 
 FROM nginx:1.27-alpine
