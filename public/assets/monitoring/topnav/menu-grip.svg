@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="grip-solid-horizontal_1_">
+<path id="Vector" d="M15 12H1.00001C0.447699 12 0 11.5523 0 11C0 10.4478 0.447699 10 1.00001 10H15C15.5523 10 16 10.4478 16 11C16 11.5523 15.5523 12 15 12Z" fill="var(--fill-0, white)"/>
+<path id="Vector_2" d="M15 7.00001H1.00001C0.447699 7.00001 0 6.55231 0 6.00004C0 5.44777 0.447699 5.00003 1.00001 5.00003H15C15.5523 5.00003 16 5.44773 16 6.00004C16 6.55235 15.5523 7.00001 15 7.00001Z" fill="var(--fill-0, white)"/>
+<path id="Vector_3" d="M15 2.00001H1.00001C0.447699 2.00001 0 1.55231 0 1.00001C0 0.447699 0.447699 0 1.00001 0H15C15.5523 0 16 0.447699 16 1.00001C16 1.55231 15.5523 2.00001 15 2.00001Z" fill="var(--fill-0, white)"/>
+</g>
+</svg>

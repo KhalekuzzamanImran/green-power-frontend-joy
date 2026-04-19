@@ -1,23 +1,22 @@
-import { DashboardHeader } from "../features/dashboard/components/DashboardHeader";
 import { useAuth } from "../features/auth/context/AuthContext";
+import { MonitoringUiProvider } from "../features/monitoring/context/MonitoringUiContext";
+import { TopNav } from "../features/monitoring/components/layout/TopNav";
+import { SideNav } from "../features/monitoring/components/layout/SideNav";
+import { Footer } from "../features/monitoring/components/layout/Footer";
 
 export function DashboardLayout({ children }) {
-  const { portalContext, user, logout } = useAuth();
-  const primaryMapping = portalContext?.primary_mapping;
+  const { logout } = useAuth();
 
   return (
-    <main className="grid min-h-screen grid-rows-[auto_1fr_auto] bg-slate-50">
-      <DashboardHeader
-        user={user}
-        dashboardLabel={primaryMapping?.dashboard_type_label || "Dashboard"}
-        headerSources={portalContext?.header_sources || []}
-        onLogout={logout}
-      />
-      {children}
-      <footer className="flex min-h-11 flex-col items-center justify-center gap-2 bg-gp-slate-950 px-4 py-3 text-xs text-white/55 sm:flex-row sm:justify-between">
-        <span>&copy; 2026 Green Power License Dashboard - Energy Management System</span>
-        <span>v1.0.0</span>
-      </footer>
-    </main>
+    <MonitoringUiProvider>
+      <div className="monitoring-root">
+        <TopNav />
+        <section className="relative min-h-0 min-w-0 overflow-hidden">
+          <SideNav onLogout={logout} />
+          {children}
+        </section>
+        <Footer />
+      </div>
+    </MonitoringUiProvider>
   );
 }

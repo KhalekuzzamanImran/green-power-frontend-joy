@@ -2,24 +2,55 @@
 
 @theme {
   --font-sans: "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+
   --color-gp-emerald-50: #eefaf3;
   --color-gp-emerald-100: #e4f7ea;
   --color-gp-emerald-500: #0c9b48;
   --color-gp-emerald-600: #05813a;
   --color-gp-emerald-700: #046d32;
+  --color-gp-emerald-800: #006a44;
+  --color-gp-emerald-900: #008153;
+
   --color-gp-slate-950: #0d1624;
   --color-gp-slate-900: #111c2d;
+  --color-gp-slate-800: #101828;
   --color-gp-slate-700: #586578;
+  --color-gp-slate-600: #364153;
   --color-gp-slate-500: #8892a5;
   --color-gp-slate-300: #cad2dd;
+  --color-gp-slate-200: #e5e7eb;
   --color-gp-slate-100: #eef3f8;
+  --color-gp-slate-50: #f7f9fb;
+
+  --color-gp-red-500: #ff5500;
+  --color-gp-red-600: #fa5656;
+  --color-gp-red-700: #ba1a1a;
+  --color-gp-amber-500: #f59e0b;
+  --color-gp-blue-500: #2b7fff;
+  --color-gp-blue-600: #155dfc;
+  --color-gp-blue-700: #006fee;
+  --color-gp-blue-900: #001f79;
+  --color-gp-sky-500: #3d79ff;
+
+  --color-gp-chart-solar: #0c9b48;
+  --color-gp-chart-bess: #f59e0b;
+  --color-gp-chart-grid: #006fee;
+  --color-gp-chart-dgset: #fa5656;
+  --color-gp-chart-limit: #ef4444;
 }
 
 @layer base {
   html,
   body,
   #root {
+    height: 100%;
     min-height: 100%;
+  }
+
+  html,
+  body {
+    overscroll-behavior: none;
   }
 
   body {
@@ -99,6 +130,55 @@
   .loading-spinner {
     animation: spin 1s linear infinite;
   }
+
+  .monitoring-root {
+    height: 100vh;
+    width: 100vw;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f7f9fb 0%, #eef3f8 100%);
+  }
+
+  .monitoring-grid {
+    display: grid;
+    grid-template-columns: 253fr 877fr 335fr;
+    grid-template-rows: 201fr 463fr 264fr;
+    gap: clamp(8px, 0.8vw, 20px);
+    padding: clamp(8px, 0.8vw, 20px);
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .monitoring-card {
+    @apply rounded-[10px] border border-gp-slate-200 bg-white shadow-[0_1px_3px_rgba(17,24,40,0.04)];
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .monitoring-topnav {
+    background:
+      linear-gradient(90deg, #101828 0%, #1e2939 50%, #101828 100%);
+    border-bottom: 1px solid rgba(0, 201, 80, 0.3);
+  }
+
+  .monitoring-footer {
+    background: var(--color-gp-slate-950);
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+@layer utilities {
+  .text-fluid-xs  { font-size: clamp(0.625rem, 0.65vw, 0.875rem); }
+  .text-fluid-sm  { font-size: clamp(0.75rem, 0.8vw, 1rem); }
+  .text-fluid-base { font-size: clamp(0.875rem, 0.95vw, 1.125rem); }
+  .text-fluid-lg  { font-size: clamp(1rem, 1.1vw, 1.375rem); }
+  .text-fluid-xl  { font-size: clamp(1.125rem, 1.3vw, 1.75rem); }
+  .text-fluid-2xl { font-size: clamp(1.375rem, 1.6vw, 2.25rem); }
+  .text-fluid-3xl { font-size: clamp(1.75rem, 2.2vw, 3.25rem); }
 }
 
 @keyframes spin {
