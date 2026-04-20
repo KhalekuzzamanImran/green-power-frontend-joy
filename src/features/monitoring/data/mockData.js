@@ -25,21 +25,57 @@ const solarCurve = HOURS_24.map((h) => {
   };
 });
 
-const dayLoad = HOURS_24.map((h) => {
-  const hh12 = h % 12 === 0 ? 12 : h % 12;
-  const suffix = h < 12 ? "AM" : "PM";
-  const solar = Number(dayLoadSolarForHour(h).toFixed(2));
-  const bess = h >= 17 && h <= 21 ? 0.6 : 0;
-  const grid = h < 6 ? 2.1 : h > 19 ? 1.4 : 0.3;
-  const dgSet = h >= 18 && h <= 22 ? 0.9 : 0;
-  return {
-    time: `${String(hh12).padStart(2, "0")}:00 ${suffix}`,
+function formatHour12(h) {
+  const hh = Math.floor(h);
+  const mm = Math.round((h - hh) * 60);
+  const hh12 = hh % 12 === 0 ? 12 : hh % 12;
+  const suffix = hh < 12 ? "AM" : "PM";
+  return `${String(hh12).padStart(2, "0")}:${String(mm).padStart(2, "0")} ${suffix}`;
+}
+
+/**
+ * Day-load curve — each source dominates a different time window
+ * (matches the Figma reference).
+ *   Grid   : 00:00 – 08:00 (rising, then a dip)
+ *   DG Set : 07:30 – 09:30 (small spike)
+ *   Solar  : 10:00 – 20:00 (bell curve, peak around 14:00)
+ *   BESS   : 20:00 – 23:30 (evening peak with slight chatter)
+ * Sampled every 30 min for smoother area curves.
+ */
+const dayLoad = Array.from({ length: 48 }, (_, i) => {
+  const h = i * 0.5;
+  const entry = {
+    time: formatHour12(h),
     hour: h,
-    solar,
-    bess,
-    grid,
-    dgSet,
+    solar: 0,
+    bess: 0,
+    grid: 0,
+    dgSet: 0,
   };
+
+  if (h < 7) {
+    entry.grid = 1.6 + (h / 7) * 2.0;
+  } else if (h < 8) {
+    entry.grid = Math.max(0, 3.6 - (h - 7) * 3.0);
+  }
+
+  if (h >= 7.5 && h < 9.5) {
+    entry.dgSet = Math.sin(((h - 7.5) / 2) * Math.PI) * 1.1;
+  }
+
+  if (h >= 10 && h < 20) {
+    const t = (h - 10) / 10;
+    entry.solar = 3.4 * Math.exp(-Math.pow((t - 0.4) / 0.32, 2));
+    if (h >= 19) entry.solar = Math.max(0, entry.solar - (h - 19) * 1.2);
+  }
+
+  if (h >= 20 && h < 24) {
+    const t = (h - 20) / 4;
+    const noise = 0.25 * Math.sin(h * 5.5);
+    entry.bess = Math.max(0, 1.6 + Math.sin(t * Math.PI) * 1.6 + noise);
+  }
+
+  return entry;
 });
 
 export const mockMonitoring = {
@@ -88,11 +124,11 @@ export const mockMonitoring = {
     },
   },
   emissions: [
-    { key: "coal", label: "STD Coal Savings", value: 25, unit: "kg", delta: 30.4 },
-    { key: "co2", label: "Reduction CO\u2082 Emis", value: 30, unit: "kg", delta: 12.4 },
-    { key: "so2", label: "Reducing SO\u2082 Emis", value: 50, unit: "kg", delta: 14.7 },
-    { key: "nox", label: "NO\u2093 Reduction", value: 50, unit: "kg", delta: 17.0 },
-    { key: "carbon", label: "Carbon Powder Redu", value: 50, unit: "kg", delta: 19.99 },
+    { key: "coal", label: "STD Coal Savings", value: 25, unit: "kg", delta: 30.4, progress: 58 },
+    { key: "co2", label: "Reduction CO\u2082 Emis", value: 30, unit: "kg", delta: 12.4, progress: 78 },
+    { key: "so2", label: "Reducing SO\u2082 Emis", value: 50, unit: "kg", delta: 14.7, progress: 51 },
+    { key: "nox", label: "NO\u2082 Reduction", value: 50, unit: "kg", delta: 17.0, progress: 78 },
+    { key: "carbon", label: "Carbon Powder Redu", value: 50, unit: "kg", delta: 19.99, progress: 78 },
   ],
   airQuality: [
     { key: "pm1", label: "PM-1.0", unit: "ug/m3", value: 500, threshold: "< 300" },
@@ -127,9 +163,9 @@ export const mockMonitoring = {
   fleet: {
     vsYesterdayPct: 4.2,
     series: [
-      { period: "TODAY", pv: 42, grid: 12, dgSet: 6 },
-      { period: "MONTHLY", pv: 24, grid: 10, dgSet: 4 },
-      { period: "TOTAL", pv: 48, grid: 14, dgSet: 8 },
+      { period: "TODAY", grid: 42, dgSet: 11, pv: 47 },
+      { period: "MONTHLY", grid: 11, dgSet: 3, pv: 60 },
+      { period: "TOTAL", grid: 45, dgSet: 12, pv: 34 },
     ],
   },
   solarCurve,
