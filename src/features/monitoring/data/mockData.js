@@ -142,17 +142,30 @@ export const mockMonitoring = {
   sideNav: {
     activeKey: "grid-tied-home",
     items: [
-      { key: "grid-tied-home", label: "Grid Tied Home", icon: "grid-tied-home" },
-      { key: "solar", label: "Solar", icon: "solar" },
-      { key: "bess", label: "BESS", icon: "bess" },
-      { key: "grid", label: "Grid", icon: "grid" },
-      { key: "dg", label: "DG", icon: "dg" },
-      { key: "apartment", label: "Apartment", icon: "apartment", expandable: true },
+      {
+        key: "grid-tied-home",
+        label: "Grid Tied Home",
+        icon: "grid-tied-home",
+        expandable: true,
+        defaultOpen: true,
+        children: [
+          { key: "solar", label: "Solar", icon: "solar" },
+          { key: "bess", label: "BESS", icon: "bess" },
+          { key: "grid", label: "Grid", icon: "grid" },
+          { key: "dg", label: "DG", icon: "dg" },
+        ],
+      },
+      {
+        key: "residence",
+        label: "Residence",
+        icon: "residence",
+        expandable: true,
+        children: [],
+      },
     ],
     secondary: [
       { key: "alerts", label: "Alerts", icon: "alerts", badge: "2 ACTIVE" },
       { key: "support", label: "Support", icon: "support" },
-      { key: "documentation", label: "Documentation", icon: "documentation" },
     ],
   },
 };

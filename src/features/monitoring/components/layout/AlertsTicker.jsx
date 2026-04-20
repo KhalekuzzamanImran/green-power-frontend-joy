@@ -25,16 +25,16 @@ export function AlertsTicker() {
   const activeBadge = criticalCount ? `${criticalCount} ACTIVE` : null;
 
   return (
-    <div className="flex min-w-0 shrink items-center gap-3 overflow-hidden">
+    <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
       <div className="flex shrink-0 items-center gap-2">
         <span
-          className="font-bold uppercase tracking-[0.04em] text-gp-red-500"
-          style={{ fontSize: "clamp(11px, 0.9vw, 14px)", lineHeight: "16px" }}
+          className="font-bold uppercase tracking-[0.6px] text-gp-red-500 whitespace-nowrap"
+          style={{ fontSize: "18px", lineHeight: "16px" }}
         >
           CRITICAL Alerts
         </span>
         {activeBadge ? (
-          <span className="rounded-[3px] bg-gp-red-500 px-2 py-[2px] text-[10px] font-bold leading-[15px] text-white">
+          <span className="rounded-[3px] bg-gp-red-500 px-2 py-[2px] text-[10px] font-bold leading-[15px] text-white whitespace-nowrap">
             {activeBadge}
           </span>
         ) : null}
