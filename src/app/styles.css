@@ -137,7 +137,7 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     overflow: hidden;
-    background: linear-gradient(180deg, #f7f9fb 0%, #eef3f8 100%);
+    background: #0a1d14;
   }
 
   .monitoring-grid {
