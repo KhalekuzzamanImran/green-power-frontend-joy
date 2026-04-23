@@ -13,7 +13,7 @@ export function LoadNode({ data }) {
         alignItems: "center",
         opacity: isOffline ? 0.55 : 1,
         filter: isOffline ? "grayscale(100%)" : "none",
-        width: "clamp(70px, 7vw, 140px)",
+        width: "clamp(80px, 7vw, 140px)",
       }}
     >
       <Handle

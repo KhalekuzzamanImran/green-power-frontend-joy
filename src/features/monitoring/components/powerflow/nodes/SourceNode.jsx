@@ -16,7 +16,7 @@ export function SourceNode({ data }) {
 
   return (
     <div
-      className="flex items-center mr-[-90px]"
+      className="flex items-center mr-[-120px]"
       style={{
         gap: "clamp(8px, 0.8vw, 16px)",
         opacity: isOffline ? 0.55 : 1,
@@ -33,7 +33,7 @@ export function SourceNode({ data }) {
         }}
         draggable={false}
       />
-      <div className="flex flex-col mb-[50px]">
+      <div className="flex flex-col mb-[70px]">
         <span
           className="text-fluid-base"
           style={{
