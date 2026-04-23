@@ -1,10 +1,13 @@
-// Transform raw `powerFlow` telemetry from the mock/API into normalized
-// { nodes, edges } the renderer consumes. Keeping this pure makes the visual
-// layer trivial to reason about and easy to drive from real WebSocket data
-// later.
+// Transform raw `powerFlow` telemetry from the mock/API into React Flow
+// { nodes, edges } arrays. Keeping this pure makes the visual layer trivial
+// to reason about and easy to drive from real WebSocket data later.
 
-import { NODES, EDGES, FLOW_COLORS } from "./layout";
-import { speedFor } from "./pathUtils";
+import {
+  NODE_POSITIONS,
+  NODE_TYPES_MAP,
+  NODE_LABELS,
+  EDGE_DEFS,
+} from "./layout";
 
 const SOURCE_KEYS = ["pv", "bess", "grid", "generator"];
 
@@ -13,62 +16,79 @@ export function buildFlowGraph(powerFlow) {
 
   const nodes = [];
 
+  // ── Source nodes ─────────────────────────────────────────────────────────
   for (const key of SOURCE_KEYS) {
     const source = sources[key] || { kw: 0, status: "offline", direction: "forward" };
     nodes.push({
-      ...NODES[key],
-      kw: source.kw ?? 0,
-      status: source.status ?? "online",
-      direction: source.direction ?? "forward",
+      id: key,
+      type: NODE_TYPES_MAP[key], // "source"
+      position: NODE_POSITIONS[key],
+      data: {
+        nodeKey: key,
+        label: NODE_LABELS[key],
+        kw: source.kw ?? 0,
+        status: source.status ?? "online",
+        direction: source.direction ?? "forward",
+      },
     });
   }
 
+  // ── ELDC node ───────────────────────────────────────────────────────────
   nodes.push({
-    ...NODES.eldc,
-    status: eldc.status ?? "online",
+    id: "eldc",
+    type: "eldc",
+    position: NODE_POSITIONS.eldc,
+    data: {
+      status: eldc.status ?? "online",
+    },
   });
 
-  // Map provided loads to the two fixed load slots (top / bottom).
+  // ── Load nodes ──────────────────────────────────────────────────────────
   const loadSlots = ["loadTop", "loadBottom"];
   loadSlots.forEach((slotKey, index) => {
     const load = loads[index] || { kw: 0, status: "offline" };
     nodes.push({
-      ...NODES[slotKey],
-      kw: load.kw ?? 0,
-      status: load.status ?? "online",
+      id: slotKey,
+      type: "load",
+      position: NODE_POSITIONS[slotKey],
+      data: {
+        kw: load.kw ?? 0,
+        status: load.status ?? "online",
+      },
     });
   });
 
-  // Build edges with derived visual state. Each edge inherits status/direction
-  // from its source (for source→ELDC edges) or from ELDC (for ELDC→load edges).
-  const edges = EDGES.map((edge) => {
-    const sourceStatus = edge.sourceKey ? sources[edge.sourceKey]?.status : eldc.status;
-    const sourceKw = edge.sourceKey ? (sources[edge.sourceKey]?.kw ?? 0) : estimateEldcOutput(loads, edge.toNode);
-    const direction = edge.sourceKey ? (sources[edge.sourceKey]?.direction ?? "forward") : "forward";
+  // ── Edges ───────────────────────────────────────────────────────────────
+  const edges = EDGE_DEFS.map((def) => {
+    const sourceStatus = def.sourceKey
+      ? sources[def.sourceKey]?.status
+      : eldc.status;
+    const sourceKw = def.sourceKey
+      ? (sources[def.sourceKey]?.kw ?? 0)
+      : estimateEldcOutput(loads, def.target);
+    const direction = def.sourceKey
+      ? (sources[def.sourceKey]?.direction ?? "forward")
+      : "forward";
 
     const status = sourceStatus ?? "online";
-    const colors = resolveColors(edge.colorKey, status);
-    const active = status === "online" && sourceKw > 0;
 
     return {
-      ...edge,
-      status,
-      direction,
-      kw: sourceKw,
-      active,
-      lineColor: colors.line,
-      particleColor: colors.particle,
-      durationMs: speedFor(sourceKw),
+      id: def.id,
+      source: def.source,
+      target: def.target,
+      sourceHandle: def.sourceHandle,
+      targetHandle: def.targetHandle,
+      type: "animatedFlow",
+      data: {
+        colorKey: def.colorKey,
+        status,
+        kw: sourceKw,
+        direction,
+      },
     };
   });
 
   return { nodes, edges };
-}
-
-function resolveColors(colorKey, status) {
-  if (status === "offline") return FLOW_COLORS.offline;
-  if (status === "warning") return FLOW_COLORS.warning;
-  return FLOW_COLORS[colorKey] ?? FLOW_COLORS.offline;
 }
 
 // ELDC→load edges aren't tied to a single source; approximate the particle

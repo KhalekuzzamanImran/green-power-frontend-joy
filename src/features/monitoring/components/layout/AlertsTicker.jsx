@@ -34,10 +34,21 @@ export function AlertsTicker() {
           CRITICAL Alerts
         </span>
         {activeBadge ? (
-          <span className="rounded-[3px] bg-gp-red-500 px-2 py-[2px] text-[10px] font-bold leading-[15px] text-white whitespace-nowrap">
+          <span
+            className="rounded-[3px] px-2 py-[2px] text-[10px] font-bold leading-[15px] text-white whitespace-nowrap"
+            style={{
+              animation: "alertBadgeBlink 1s ease-in-out infinite",
+            }}
+          >
             {activeBadge}
           </span>
         ) : null}
+        <style>{`
+          @keyframes alertBadgeBlink {
+            0%, 100% { background-color: var(--color-gp-red-500, #ef4444); }
+            50% { background-color: #991b1b; }
+          }
+        `}</style>
       </div>
 
       {data.alerts.critical.map((a) => (

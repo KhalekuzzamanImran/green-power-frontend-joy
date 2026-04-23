@@ -1,11 +1,74 @@
 import { useEffect, useMemo } from "react";
+import { getSmoothStepPath } from "@xyflow/react";
 import { motion, useMotionValue, animate } from "motion/react";
+import { FLOW_COLORS, SPEED } from "../layout";
 
-// A single glowing pill that travels along `edge.d`. Measures the path via a
-// detached SVGPathElement (no DOM refs needed). Reads two adjacent points on
-// every frame so the pill rotates to follow the path tangent — crucial on the
-// bent corners where a fixed-horizontal pill would look detached from the rail.
-export function FlowParticle({ edge }) {
+const BORDER_RADIUS = 30;
+
+function speedFor(valueKw) {
+  if (!valueKw || valueKw <= 0) return SPEED.maxDurationMs;
+  const ratio = Math.min(valueKw / SPEED.referenceKw, 1);
+  const span = SPEED.maxDurationMs - SPEED.minDurationMs;
+  return SPEED.maxDurationMs - span * ratio;
+}
+
+export function AnimatedFlowEdge({
+  id,
+  sourceX,
+  sourceY,
+  targetX,
+  targetY,
+  sourcePosition,
+  targetPosition,
+  data,
+  style = {},
+}) {
+  const { colorKey, status, kw, direction } = data || {};
+  const isOffline = status === "offline";
+  const isWarning = status === "warning";
+  const active = status === "online" && (kw ?? 0) > 0;
+  const colors = resolveColors(colorKey, status);
+  const durationMs = speedFor(kw);
+
+  const [edgePath] = getSmoothStepPath({
+    sourceX,
+    sourceY,
+    targetX,
+    targetY,
+    sourcePosition,
+    targetPosition,
+    borderRadius: BORDER_RADIUS,
+  });
+
+  return (
+    <g>
+      {/* The thick colored rail */}
+      <path
+        id={id}
+        d={edgePath}
+        stroke={colors.line}
+        strokeWidth={8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+        opacity={isOffline ? 0.55 : 0.95}
+        style={style}
+      />
+      {/* Animated particle */}
+      {active && (
+        <FlowPill
+          pathD={edgePath}
+          color={colors.particle}
+          durationMs={durationMs}
+          direction={direction}
+          isWarning={isWarning}
+        />
+      )}
+    </g>
+  );
+}
+
+function FlowPill({ pathD, color, durationMs, direction, isWarning }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotate = useMotionValue(0);
@@ -13,13 +76,12 @@ export function FlowParticle({ edge }) {
   const pathEl = useMemo(() => {
     if (typeof document === "undefined") return null;
     const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    el.setAttribute("d", edge.d);
+    el.setAttribute("d", pathD);
     return el;
-  }, [edge.d]);
+  }, [pathD]);
 
   useEffect(() => {
     if (!pathEl) return;
-    if (!edge.active) return;
 
     let pathLength;
     try {
@@ -30,17 +92,15 @@ export function FlowParticle({ edge }) {
     if (!pathLength) return;
 
     const reduced =
-      typeof window !== "undefined"
-      && window.matchMedia
-      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const forward = edge.direction !== "reverse";
+    const forward = direction !== "reverse";
 
     const setPose = (t) => {
       const len = t * pathLength;
       const p0 = pathEl.getPointAtLength(len);
-      // Sample 1 unit ahead (along direction of travel) for the tangent.
-      // At t≈1 this would clip, so we clamp the look-ahead.
       const ahead = Math.min(len + 1, pathLength);
       const behind = Math.max(len - 1, 0);
       const p1 = forward
@@ -62,7 +122,7 @@ export function FlowParticle({ edge }) {
     const to = forward ? 1 : 0;
 
     const controls = animate(from, to, {
-      duration: edge.durationMs / 1000,
+      duration: durationMs / 1000,
       ease: "linear",
       repeat: Infinity,
       onUpdate: setPose,
@@ -78,11 +138,8 @@ export function FlowParticle({ edge }) {
       controls.stop();
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [pathEl, edge.active, edge.direction, edge.durationMs, x, y, rotate]);
+  }, [pathEl, durationMs, direction, x, y, rotate]);
 
-  if (!edge.active) return null;
-
-  const isWarning = edge.status === "warning";
   const pillW = 24;
   const pillH = 10;
 
@@ -95,7 +152,7 @@ export function FlowParticle({ edge }) {
           x={-(pillW + 8) / 2}
           y={-(pillH + 8) / 2}
           rx={(pillH + 8) / 2}
-          fill={edge.particleColor}
+          fill={color}
           opacity={0.25}
           animate={{ opacity: [0.15, 0.5, 0.15] }}
           transition={{ duration: 1.6, repeat: Infinity }}
@@ -107,8 +164,14 @@ export function FlowParticle({ edge }) {
         x={-pillW / 2}
         y={-pillH / 2}
         rx={pillH / 2}
-        fill={edge.particleColor}
+        fill={color}
       />
     </motion.g>
   );
+}
+
+function resolveColors(colorKey, status) {
+  if (status === "offline") return FLOW_COLORS.offline;
+  if (status === "warning") return FLOW_COLORS.warning;
+  return FLOW_COLORS[colorKey] ?? FLOW_COLORS.offline;
 }
