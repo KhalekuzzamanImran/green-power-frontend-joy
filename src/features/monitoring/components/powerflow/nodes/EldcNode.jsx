@@ -14,13 +14,17 @@ export function EldcNode({ data }) {
       <img
         src="/assets/monitoring/powerflow/eldc.svg"
         alt="ELDC"
-        style={{ width: 140, height: 180, objectFit: "contain" }}
+        style={{
+          width: "clamp(120px, 12vw, 240px)",
+          height: "clamp(150px, 14vw, 280px)",
+          objectFit: "contain",
+        }}
         draggable={false}
       />
-      <div className="mt-2 text-center">
+      <div className="text-center" style={{ marginTop: "clamp(4px, 0.4vw, 10px)" }}>
         <div
+          className="text-fluid-lg"
           style={{
-            fontSize: 16,
             fontWeight: 700,
             fontFamily: "'Bricolage Grotesque', 'Segoe UI', sans-serif",
             color: "#101828",
@@ -29,8 +33,8 @@ export function EldcNode({ data }) {
           ELDC
         </div>
         <div
+          className="text-fluid-xs"
           style={{
-            fontSize: 12,
             fontFamily: "'Segoe UI', sans-serif",
             color: "#586578",
           }}

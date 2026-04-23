@@ -16,8 +16,9 @@ export function SourceNode({ data }) {
 
   return (
     <div
-      className="flex items-center gap-3 mr-[-90px]"
+      className="flex items-center mr-[-90px]"
       style={{
+        gap: "clamp(8px, 0.8vw, 16px)",
         opacity: isOffline ? 0.55 : 1,
         filter: isOffline ? "grayscale(100%)" : "none",
       }}
@@ -25,13 +26,17 @@ export function SourceNode({ data }) {
       <img
         src={href}
         alt={label}
-        style={{ width: 64, height: 64, objectFit: "contain" }}
+        style={{
+          width: "clamp(56px, 5vw, 100px)",
+          height: "clamp(56px, 5vw, 100px)",
+          objectFit: "contain",
+        }}
         draggable={false}
       />
       <div className="flex flex-col mb-[50px]">
         <span
+          className="text-fluid-base"
           style={{
-            fontSize: 14,
             fontWeight: 700,
             fontFamily: "'Bricolage Grotesque', 'Segoe UI', sans-serif",
             color: labelColor,
@@ -41,8 +46,8 @@ export function SourceNode({ data }) {
           {label}
         </span>
         <span
+          className="text-fluid-base"
           style={{
-            fontSize: 14,
             fontFamily: "'Segoe UI', sans-serif",
             color: "#1f2937",
             lineHeight: 1.3,

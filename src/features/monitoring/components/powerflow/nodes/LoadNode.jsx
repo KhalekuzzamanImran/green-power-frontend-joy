@@ -13,7 +13,7 @@ export function LoadNode({ data }) {
         alignItems: "center",
         opacity: isOffline ? 0.55 : 1,
         filter: isOffline ? "grayscale(100%)" : "none",
-        width: 70,
+        width: "clamp(70px, 7vw, 140px)",
       }}
     >
       <Handle
@@ -28,12 +28,12 @@ export function LoadNode({ data }) {
         style={{
           alignSelf: "flex-end",
           textAlign: "right",
-          marginBottom: 4,
+          marginBottom: "clamp(2px, 0.3vw, 6px)",
         }}
       >
         <div
+          className="text-fluid-xs"
           style={{
-            fontSize: 11,
             fontFamily: "'Segoe UI', sans-serif",
             color: "#475569",
             lineHeight: 1.2,
@@ -42,8 +42,8 @@ export function LoadNode({ data }) {
           Total Load
         </div>
         <div
+          className="text-fluid-lg"
           style={{
-            fontSize: 18,
             fontWeight: 700,
             fontFamily: "'Bricolage Grotesque', 'Segoe UI', sans-serif",
             color: "#059669",
@@ -51,7 +51,7 @@ export function LoadNode({ data }) {
           }}
         >
           {(kw ?? 0).toFixed(1)}
-          <span style={{ fontSize: 12, fontWeight: 600 }}> kW</span>
+          <span className="text-fluid-xs" style={{ fontWeight: 600 }}> kW</span>
         </div>
       </div>
 
@@ -59,19 +59,23 @@ export function LoadNode({ data }) {
       <img
         src="/assets/monitoring/powerflow/load.svg"
         alt="Load"
-        style={{ width: 80, height: 80, objectFit: "contain" }}
+        style={{
+          width: "clamp(60px, 6vw, 120px)",
+          height: "clamp(60px, 6vw, 120px)",
+          objectFit: "contain",
+        }}
         draggable={false}
       />
 
       {/* "Loads" label — bottom right */}
       <div
+        className="text-fluid-base"
         style={{
           alignSelf: "flex-end",
-          fontSize: 14,
           fontWeight: 700,
           fontFamily: "'Bricolage Grotesque', 'Segoe UI', sans-serif",
           color: "#059669",
-          marginTop: 4,
+          marginTop: "clamp(2px, 0.3vw, 6px)",
         }}
       >
         Loads
