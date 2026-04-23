@@ -152,13 +152,17 @@ export const mockMonitoring = {
       { key: "savings", label: "Today's Savings", value: "\u09f312,450" },
       { key: "net", label: "Net Grid Export", value: "423 kWh" },
     ],
-    equipment: {
-      pv: { kw: 16.3 },
-      bess: { kw: 16.3 },
-      grid: { kw: 16.3 },
-      generator: { kw: 16.3 },
+    sources: {
+      pv: { kw: 16.3, status: "online", direction: "forward" },
+      bess: { kw: 16.3, status: "online", direction: "forward" },
+      grid: { kw: 16.3, status: "online", direction: "forward" },
+      generator: { kw: 16.3, status: "online", direction: "forward" },
     },
-    eldc: { totalLoadTop: 606.7, totalLoadBottom: 606.7 },
+    loads: [
+      { id: "load-top", kw: 606.7, status: "online" },
+      { id: "load-bottom", kw: 606.7, status: "online" },
+    ],
+    eldc: { status: "online" },
   },
   fleet: {
     vsYesterdayPct: 4.2,

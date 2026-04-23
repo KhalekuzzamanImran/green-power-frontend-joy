@@ -2,7 +2,7 @@ import { AirQualityGrid } from "./kpi/AirQualityGrid";
 import { EmissionsKpiColumn } from "./kpi/EmissionsKpiColumn";
 import { GenerationKpiStack } from "./kpi/GenerationKpiStack";
 import { SavingsOverviewCard } from "./savings/SavingsOverviewCard";
-import { PowerFlowPlaceholder } from "./powerflow/PowerFlowPlaceholder";
+import { PowerFlowBoard } from "./powerflow/PowerFlowBoard";
 import { FleetPerformanceChart } from "./fleet/FleetPerformanceChart";
 import { SolarGenerationChart } from "./charts/SolarGenerationChart";
 import { DayLoadCurveChart } from "./charts/DayLoadCurveChart";
@@ -24,7 +24,7 @@ export function MonitoringDashboard() {
         <EmissionsKpiColumn />
       </div>
       <div style={{ gridColumn: "2 / 3", gridRow: "2 / 3", minHeight: 0, minWidth: 0 }}>
-        <PowerFlowPlaceholder />
+        <PowerFlowBoard />
       </div>
       <div style={{ gridColumn: "3 / 4", gridRow: "2 / 3", minHeight: 0, minWidth: 0 }}>
         <FleetPerformanceChart />
