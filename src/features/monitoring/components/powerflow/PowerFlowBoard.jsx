@@ -36,9 +36,18 @@ export function PowerFlowBoard() {
   );
 
   return (
-    <div className="monitoring-card flex h-full min-h-0 min-w-0 flex-col p-4">
-      <div className="flex items-start justify-between gap-4 pb-3">
-        <div className="flex items-center gap-4">
+    <div
+      className="monitoring-card flex h-full min-h-0 min-w-0 flex-col"
+      style={{ padding: "clamp(8px, 1vw, 20px)" }}
+    >
+      <div
+        className="flex items-start justify-between"
+        style={{
+          gap: "clamp(8px, 1vw, 20px)",
+          paddingBottom: "clamp(6px, 0.6vw, 14px)",
+        }}
+      >
+        <div className="flex items-center" style={{ gap: "clamp(8px, 1vw, 20px)" }}>
           <div>
             <h3 className="text-fluid-lg font-semibold text-gp-slate-800">
               Power Flow Diagram
@@ -50,7 +59,7 @@ export function PowerFlowBoard() {
         <TopStatStrip kpis={powerFlow.kpis} />
       </div>
 
-      <div className="relative flex-1 min-h-0">
+      <div className="relative flex-1 min-h-0" style={{ minHeight: "clamp(200px, 30vh, 600px)" }}>
         <ReactFlowProvider>
           <ReactFlow
             nodes={nodes}
@@ -59,7 +68,7 @@ export function PowerFlowBoard() {
             edgeTypes={edgeTypes}
             defaultEdgeOptions={defaultEdgeOptions}
             fitView
-            fitViewOptions={{ padding: 0.15 }}
+            fitViewOptions={{ padding: 0.1 }}
             /* ── Disable all interactivity ────────────────────────── */
             nodesDraggable={false}
             nodesConnectable={false}
