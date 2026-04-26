@@ -346,7 +346,7 @@
   /* Give chart areas explicit min-heights since Recharts
      ResponsiveContainer needs a sized parent */
   .mgrid-savings  { min-height: 160px; }
-  .mgrid-pflow    { min-height: 340px; }
+  .mgrid-pflow    { min-height: 400px; overflow: visible !important; }
   .mgrid-fleet    { min-height: 280px; }
   .mgrid-charts   { min-height: 260px; }
   .mgrid-chart-item { min-height: 250px; }
@@ -410,6 +410,11 @@
     max-width: 100%;
     overflow-x: hidden;
   }
+  /* PowerFlow needs visible overflow for ReactFlow transforms */
+  .mgrid-pflow {
+    overflow: visible !important;
+    min-height: 420px;
+  }
 
   /* Charts stack vertically on mobile */
   .mgrid-charts-inner {
@@ -417,8 +422,7 @@
   }
 
   /* Min-heights for chart containers */
-  .mgrid-pflow    { min-height: 360px; }
-  .pf-diagram     { min-height: 300px !important; }
+  .pf-diagram     { min-height: 340px !important; }
   .mgrid-fleet    { min-height: 260px; }
   .mgrid-chart-item { min-height: 220px; }
 
