@@ -72,7 +72,7 @@ export function PowerFlowBoard() {
       style={{ padding: "clamp(8px, 1vw, 20px)" }}
     >
       <div
-        className="flex items-start justify-between"
+        className="pf-header flex items-center justify-between"
         style={{
           gap: "clamp(8px, 1vw, 20px)",
           paddingBottom: "clamp(6px, 0.6vw, 14px)",
@@ -87,12 +87,12 @@ export function PowerFlowBoard() {
           </div>
           <InverterSelector value={powerFlow.inverterFilter} />
         </div>
-        <div className="min-w-0">
+        <div className="pf-stat-strip min-w-0">
           <TopStatStrip kpis={powerFlow.kpis} />
         </div>
       </div>
 
-      <div ref={chartRef} className="relative flex-1 min-h-0" style={{ minHeight: "clamp(180px, 28vh, 600px)" }}>
+      <div ref={chartRef} className="pf-diagram relative flex-1 min-h-0" style={{ minHeight: "clamp(180px, 28vh, 600px)" }}>
         <ReactFlowProvider>
           <FitViewOnResize containerRef={chartRef} />
           <ReactFlow
@@ -103,7 +103,7 @@ export function PowerFlowBoard() {
             defaultEdgeOptions={defaultEdgeOptions}
             fitView
             fitViewOptions={FIT_VIEW_OPTIONS}
-            minZoom={0.2}
+            minZoom={0.1}
             /* ── Disable all interactivity ────────────────────────── */
             nodesDraggable={false}
             nodesConnectable={false}

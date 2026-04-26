@@ -368,6 +368,17 @@
   /* Push profile icon to far right */
   .topnav-user { margin-left: auto; }
 
+  /* ── PowerFlow diagram — responsive ─────────────────────────── */
+  .pf-card { padding: 10px !important; }
+  .pf-header {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  .pf-diagram { min-height: 320px !important; }
+  .mgrid-pflow { min-height: 380px; }
+
   .monitoring-footer {
     padding-top: 6px !important;
     padding-bottom: 6px !important;
@@ -406,7 +417,8 @@
   }
 
   /* Min-heights for chart containers */
-  .mgrid-pflow    { min-height: 300px; }
+  .mgrid-pflow    { min-height: 360px; }
+  .pf-diagram     { min-height: 300px !important; }
   .mgrid-fleet    { min-height: 260px; }
   .mgrid-chart-item { min-height: 220px; }
 
