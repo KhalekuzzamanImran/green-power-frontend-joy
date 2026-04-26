@@ -14,14 +14,14 @@ function EmissionsCard({ data }) {
       className="cq-card relative flex min-h-0 min-w-0 flex-1 flex-col justify-between overflow-hidden rounded-[8px] border-l-[6px] bg-white shadow-[32px_0_64px_rgba(60,71,90,0.04)]"
       style={{
         borderLeftColor: ACCENT,
-        padding: "clamp(6px, 8cqh, 14px) clamp(10px, 5cqw, 20px)",
-        gap: "clamp(2px, 3cqh, 8px)",
+        padding: "clamp(4px, min(6cqh, 4cqw), 12px) clamp(8px, min(8cqh, 5cqw), 18px)",
+        gap: "clamp(1px, min(3cqh, 1.2cqw), 6px)",
       }}
     >
       <span
         className="shrink-0 font-display font-bold uppercase text-[#3d4a41]"
         style={{
-          fontSize: "clamp(11px, 16cqh, 20px)",
+          fontSize: "clamp(10px, min(17cqh, 6cqw), 18px)",
           lineHeight: 1.2,
           letterSpacing: "0.06em",
         }}
@@ -29,12 +29,15 @@ function EmissionsCard({ data }) {
         {data.label}
       </span>
 
-      <div className="flex items-center justify-between gap-2">
+      <div
+        className="flex min-w-0 items-center justify-between"
+        style={{ gap: "clamp(3px, min(2cqh, 1.5cqw), 8px)" }}
+      >
         <span
           className="font-display font-extrabold tabular-nums whitespace-nowrap"
           style={{
             color: ACCENT,
-            fontSize: "clamp(18px, 32cqh, 44px)",
+            fontSize: "clamp(13px, min(40cqh, 9cqw), 34px)",
             lineHeight: 1,
             letterSpacing: "-0.04em",
           }}
@@ -42,10 +45,10 @@ function EmissionsCard({ data }) {
           {data.value} {data.unit}
         </span>
         <span
-          className="inline-flex items-center gap-[2px] font-display font-bold whitespace-nowrap"
+          className="inline-flex shrink-0 items-center gap-[2px] font-display font-bold whitespace-nowrap"
           style={{
             color: ACCENT,
-            fontSize: "clamp(11px, 14cqh, 18px)",
+            fontSize: "clamp(9px, min(16cqh, 4cqw), 15px)",
             lineHeight: 1,
           }}
         >
@@ -55,8 +58,8 @@ function EmissionsCard({ data }) {
       </div>
 
       <div
-        className="relative shrink-0 h-[4px] w-full overflow-hidden rounded-full"
-        style={{ backgroundColor: TRACK }}
+        className="relative shrink-0 w-full overflow-hidden rounded-full"
+        style={{ backgroundColor: TRACK, height: "clamp(2px, 0.8cqh, 5px)" }}
         aria-hidden
       >
         <div

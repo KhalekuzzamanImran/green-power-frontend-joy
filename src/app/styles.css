@@ -184,6 +184,8 @@
      Use inside an element with `container-type: size` (.cq-card). */
   .cq-card         { container-type: size; }
 
+  @container (max-width: 520px) { .pf-subtitle { display: none; } }
+
   .text-cq-label    { font-size: clamp(11px, 17cqh, 23px); line-height: 1.2; letter-spacing: 0.06em; }
   .text-cq-value    { font-size: clamp(23px, 46cqh, 70px); line-height: 1;    letter-spacing: -0.04em; }
   .text-cq-value-md { font-size: clamp(16px, 30cqh, 44px); line-height: 1;    letter-spacing: -0.04em; }

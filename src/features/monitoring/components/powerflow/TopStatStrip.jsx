@@ -11,16 +11,20 @@ const PILL_STYLES = {
 
 export function TopStatStrip({ kpis }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div
+      className="flex flex-nowrap items-center overflow-x-auto [&::-webkit-scrollbar]:hidden"
+      style={{ scrollbarWidth: "none", gap: "clamp(4px, 0.8cqw, 8px)" }}
+    >
       {kpis.map((kpi) => (
         <div
           key={kpi.key}
-          className={`flex min-w-[92px] flex-col gap-0.5 rounded-lg px-3 py-1.5 text-white shadow-sm bg-gradient-to-br ${PILL_STYLES[kpi.key] || "from-gp-slate-600 to-gp-slate-800"}`}
+          className={`flex flex-col gap-0.5 rounded-lg text-white shadow-sm bg-gradient-to-br ${PILL_STYLES[kpi.key] || "from-gp-slate-600 to-gp-slate-800"}`}
+          style={{ padding: "clamp(2px, 0.4cqw, 6px) clamp(6px, 1.2cqw, 12px)" }}
         >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.03em] opacity-90">
+          <span className="truncate max-w-[14ch] whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.03em] opacity-90">
             {kpi.label}
           </span>
-          <span className="text-[13px] font-bold tabular-nums leading-tight">
+          <span className="whitespace-nowrap text-[13px] font-bold tabular-nums leading-tight">
             {kpi.value}
           </span>
         </div>

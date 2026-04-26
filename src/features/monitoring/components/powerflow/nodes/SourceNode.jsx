@@ -18,7 +18,7 @@ export function SourceNode({ data }) {
     <div
       className="flex items-center mr-[-120px]"
       style={{
-        gap: "clamp(8px, 0.8vw, 16px)",
+        gap: "clamp(8px, 1.6cqw, 16px)",
         opacity: isOffline ? 0.55 : 1,
         filter: isOffline ? "grayscale(100%)" : "none",
       }}
@@ -27,8 +27,8 @@ export function SourceNode({ data }) {
         src={href}
         alt={label}
         style={{
-          width: "clamp(56px, 5vw, 100px)",
-          height: "clamp(56px, 5vw, 100px)",
+          width: "clamp(48px, 10cqw, 100px)",
+          height: "clamp(48px, 10cqw, 100px)",
           objectFit: "contain",
         }}
         draggable={false}

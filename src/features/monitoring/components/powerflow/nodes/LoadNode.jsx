@@ -13,7 +13,7 @@ export function LoadNode({ data }) {
         alignItems: "center",
         opacity: isOffline ? 0.55 : 1,
         filter: isOffline ? "grayscale(100%)" : "none",
-        width: "clamp(80px, 7vw, 140px)",
+        width: "clamp(72px, 14cqw, 140px)",
       }}
     >
       <Handle
@@ -60,8 +60,8 @@ export function LoadNode({ data }) {
         src="/assets/monitoring/powerflow/load.svg"
         alt="Load"
         style={{
-          width: "clamp(60px, 6vw, 120px)",
-          height: "clamp(60px, 6vw, 120px)",
+          width: "clamp(56px, 12cqw, 120px)",
+          height: "clamp(56px, 12cqw, 120px)",
           objectFit: "contain",
         }}
         draggable={false}

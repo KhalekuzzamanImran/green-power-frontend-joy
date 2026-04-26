@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { ReactFlow, ReactFlowProvider } from "@xyflow/react";
+import { useEffect, useMemo, useRef } from "react";
+import { ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
 import { useMonitoringData } from "../../hooks/useMonitoringData";
@@ -26,9 +26,40 @@ const defaultEdgeOptions = {
   type: "animatedFlow",
 };
 
+const FIT_VIEW_OPTIONS = { padding: 0.15 };
+
+// Re-runs ReactFlow's fitView whenever the chart container resizes. ReactFlow's
+// `fitView` prop only fits on mount; without this, a window resize leaves the
+// previously-fitted diagram visibly overflowing.
+function FitViewOnResize({ containerRef }) {
+  const { fitView } = useReactFlow();
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        fitView({ padding: 0.15, duration: 200 });
+      });
+    });
+    observer.observe(node);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [containerRef, fitView]);
+
+  return null;
+}
+
 export function PowerFlowBoard() {
   const { data } = useMonitoringData();
   const { powerFlow } = data;
+  const chartRef = useRef(null);
 
   const { nodes, edges } = useMemo(
     () => buildFlowGraph(powerFlow),
@@ -37,7 +68,7 @@ export function PowerFlowBoard() {
 
   return (
     <div
-      className="monitoring-card flex h-full min-h-0 min-w-0 flex-col"
+      className="monitoring-card cq-card flex h-full min-h-0 min-w-0 flex-col"
       style={{ padding: "clamp(8px, 1vw, 20px)" }}
     >
       <div
@@ -47,20 +78,23 @@ export function PowerFlowBoard() {
           paddingBottom: "clamp(6px, 0.6vw, 14px)",
         }}
       >
-        <div className="flex items-center" style={{ gap: "clamp(8px, 1vw, 20px)" }}>
-          <div>
+        <div className="flex min-w-0 items-center" style={{ gap: "clamp(8px, 1vw, 20px)" }}>
+          <div className="min-w-0">
             <h3 className="text-fluid-lg font-semibold text-gp-slate-800">
               Power Flow Diagram
             </h3>
-            <p className="text-fluid-xs text-gp-slate-500">Real-time data flow</p>
+            <p className="pf-subtitle text-fluid-xs text-gp-slate-500">Real-time data flow</p>
           </div>
           <InverterSelector value={powerFlow.inverterFilter} />
         </div>
-        <TopStatStrip kpis={powerFlow.kpis} />
+        <div className="min-w-0">
+          <TopStatStrip kpis={powerFlow.kpis} />
+        </div>
       </div>
 
-      <div className="relative flex-1 min-h-0" style={{ minHeight: "clamp(200px, 30vh, 600px)" }}>
+      <div ref={chartRef} className="relative flex-1 min-h-0" style={{ minHeight: "clamp(180px, 28vh, 600px)" }}>
         <ReactFlowProvider>
+          <FitViewOnResize containerRef={chartRef} />
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -68,7 +102,8 @@ export function PowerFlowBoard() {
             edgeTypes={edgeTypes}
             defaultEdgeOptions={defaultEdgeOptions}
             fitView
-            fitViewOptions={{ padding: 0.1 }}
+            fitViewOptions={FIT_VIEW_OPTIONS}
+            minZoom={0.2}
             /* ── Disable all interactivity ────────────────────────── */
             nodesDraggable={false}
             nodesConnectable={false}
