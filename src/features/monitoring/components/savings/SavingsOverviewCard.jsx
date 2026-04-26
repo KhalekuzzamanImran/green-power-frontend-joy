@@ -40,13 +40,13 @@ function FloatingInfo({ Icon, label, value, sizing = "lg" }) {
       </div>
       <div className="flex min-w-0 flex-col leading-tight">
         <span
-          className="font-display text-[#6a7282]"
+          className="savings-floating-label font-display text-[#6a7282]"
           style={{ fontSize: "clamp(10px, 10cqh, 15px)" }}
         >
           {label}
         </span>
         <span
-          className="font-display font-semibold text-[#101828] truncate"
+          className="savings-floating-value font-display font-semibold text-[#101828] truncate"
           style={{ fontSize: "clamp(11px, 12cqh, 17px)", lineHeight: 1.2 }}
         >
           {value}
@@ -110,13 +110,13 @@ function SavingsRow({ Icon, gradient, label, amount, valueColor }) {
       </div>
       <div className="flex min-w-0 flex-col leading-tight">
         <span
-          className="font-display font-bold uppercase tracking-[0.02em] text-[#3d4a41] whitespace-nowrap"
+          className="savings-row-label font-display font-bold uppercase tracking-[0.02em] text-[#3d4a41] whitespace-nowrap"
           style={{ fontSize: "clamp(10px, 8cqh, 16px)" }}
         >
           {label}
         </span>
         <span
-          className="font-display font-extrabold tabular-nums whitespace-nowrap"
+          className="savings-row-amount font-display font-extrabold tabular-nums whitespace-nowrap"
           style={{
             color: valueColor,
             fontSize: "clamp(16px, 16cqh, 36px)",
@@ -181,13 +181,13 @@ function CumulativePanel({ savings }) {
         <TrendingUp className="h-[52%] w-[52%]" aria-hidden />
       </div>
       <span
-        className="font-display font-bold uppercase tracking-[0.04em] text-[#047857] text-center"
+        className="savings-cumulative-label font-display font-bold uppercase tracking-[0.04em] text-[#047857] text-center"
         style={{ fontSize: "clamp(10px, 8cqh, 16px)" }}
       >
         Cumulative Savings
       </span>
       <span
-        className="font-display font-extrabold tabular-nums text-[#008e35] whitespace-nowrap"
+        className="savings-cumulative-value font-display font-extrabold tabular-nums text-[#008e35] whitespace-nowrap"
         style={{
           fontSize: "clamp(22px, 26cqh, 60px)",
           lineHeight: 1,

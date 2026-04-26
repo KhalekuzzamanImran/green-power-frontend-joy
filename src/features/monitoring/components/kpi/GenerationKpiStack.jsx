@@ -15,7 +15,7 @@ function GenerationCard({
 }) {
   return (
     <div
-      className="cq-card pad-cq relative flex min-h-0 min-w-0 flex-1 flex-col justify-between overflow-hidden rounded-[8px] border-l-[6px] bg-white shadow-[32px_0_64px_rgba(60,71,90,0.04)]"
+      className="cq-card pad-cq monitoring-card-thin-border relative flex min-h-0 min-w-0 flex-1 flex-col justify-between overflow-hidden rounded-[8px] border-l-[6px] bg-white shadow-[32px_0_64px_rgba(60,71,90,0.04)]"
       style={{ borderLeftColor: borderColor }}
     >
       <div className="flex items-start justify-between gap-2">
@@ -79,7 +79,7 @@ export function GenerationKpiStack() {
   const { generation } = data;
 
   return (
-    <div className="flex h-full min-h-0 min-w-0 flex-col gap-2">
+    <div className="kpi-stack flex h-full min-h-0 min-w-0 flex-col gap-2">
       <GenerationCard
         label={generation.dg.label}
         value={generation.dg.value}

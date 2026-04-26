@@ -11,7 +11,7 @@ function EmissionsCard({ data }) {
 
   return (
     <div
-      className="cq-card relative flex min-h-0 min-w-0 flex-1 flex-col justify-between overflow-hidden rounded-[8px] border-l-[6px] bg-white shadow-[32px_0_64px_rgba(60,71,90,0.04)]"
+      className="cq-card emissions-card monitoring-card-thin-border relative flex min-h-0 min-w-0 flex-1 flex-col justify-between overflow-hidden rounded-[8px] border-l-[6px] bg-white shadow-[32px_0_64px_rgba(60,71,90,0.04)]"
       style={{
         borderLeftColor: ACCENT,
         padding: "clamp(4px, min(6cqh, 4cqw), 12px) clamp(8px, min(8cqh, 5cqw), 18px)",
@@ -19,7 +19,7 @@ function EmissionsCard({ data }) {
       }}
     >
       <span
-        className="shrink-0 font-display font-bold uppercase text-[#3d4a41]"
+        className="emissions-label shrink-0 font-display font-bold uppercase text-[#3d4a41]"
         style={{
           fontSize: "clamp(10px, min(17cqh, 6cqw), 18px)",
           lineHeight: 1.2,
@@ -34,7 +34,7 @@ function EmissionsCard({ data }) {
         style={{ gap: "clamp(3px, min(2cqh, 1.5cqw), 8px)" }}
       >
         <span
-          className="font-display font-extrabold tabular-nums whitespace-nowrap"
+          className="emissions-value font-display font-extrabold tabular-nums whitespace-nowrap"
           style={{
             color: ACCENT,
             fontSize: "clamp(13px, min(40cqh, 9cqw), 34px)",
@@ -45,7 +45,7 @@ function EmissionsCard({ data }) {
           {data.value} {data.unit}
         </span>
         <span
-          className="inline-flex shrink-0 items-center gap-[2px] font-display font-bold whitespace-nowrap"
+          className="emissions-delta inline-flex shrink-0 items-center gap-[2px] font-display font-bold whitespace-nowrap"
           style={{
             color: ACCENT,
             fontSize: "clamp(9px, min(16cqh, 4cqw), 15px)",
@@ -74,7 +74,7 @@ function EmissionsCard({ data }) {
 export function EmissionsKpiColumn() {
   const { data } = useMonitoringData();
   return (
-    <div className="flex h-full min-h-0 min-w-0 flex-col gap-2">
+    <div className="kpi-stack flex h-full min-h-0 min-w-0 flex-col gap-2">
       {data.emissions.map((e) => (
         <EmissionsCard key={e.key} data={e} />
       ))}

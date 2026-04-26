@@ -11,7 +11,7 @@ function AirQualityCard({ data }) {
 
   return (
     <div
-      className="cq-card pad-cq relative flex min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-[8px] border-l-[6px] bg-white shadow-[32px_0_64px_rgba(60,71,90,0.04)]"
+      className="cq-card pad-cq monitoring-card-thin-border relative flex min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-[8px] border-l-[6px] bg-white shadow-[32px_0_64px_rgba(60,71,90,0.04)]"
       style={{ borderLeftColor: ACCENT }}
     >
       <div className="flex items-center justify-between gap-2">
@@ -59,7 +59,7 @@ function AirQualityCard({ data }) {
 export function AirQualityGrid() {
   const { data } = useMonitoringData();
   return (
-    <div className="grid h-full min-h-0 min-w-0 grid-cols-2 grid-rows-2 gap-2">
+    <div className="kpi-stack grid h-full min-h-0 min-w-0 grid-cols-2 grid-rows-2 gap-2">
       {data.airQuality.map((aq) => (
         <AirQualityCard key={aq.key} data={aq} />
       ))}

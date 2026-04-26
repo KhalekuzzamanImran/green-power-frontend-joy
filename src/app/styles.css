@@ -133,7 +133,8 @@
 
   .monitoring-root {
     height: 100vh;
-    width: 100vw;
+    width: 100%;
+    max-width: 100vw;
     display: grid;
     grid-template-rows: auto 1fr auto;
     overflow: hidden;
@@ -163,6 +164,7 @@
     background:
       linear-gradient(90deg, #101828 0%, #1e2939 50%, #101828 100%);
     border-bottom: 1px solid rgba(0, 201, 80, 0.3);
+    overflow: hidden;
   }
 
   .monitoring-footer {
@@ -194,6 +196,55 @@
   .text-cq-badge    { font-size: clamp(9px,  13cqh, 16px); line-height: 1.3; letter-spacing: 0.02em; }
 
   .pad-cq { padding: clamp(4px, 6cqh, 12px) clamp(8px, 5cqw, 20px); }
+}
+
+/* Smaller-viewport overrides — shrink in-card typography, padding, gaps
+   and borders so cards stop overflowing on 1366×768-class screens.
+   Screens >1500px keep the original utility values. */
+@media (max-width: 1500px) {
+  /* ── Grid layout ─────────────────────────────────────────────── */
+  .monitoring-grid {
+    gap: clamp(4px, 0.5vw, 10px);
+    padding: clamp(4px, 0.5vw, 10px);
+  }
+
+  /* ── Card stacks (Generation + Emissions columns, AirQuality grid) */
+  .kpi-stack { gap: 3px !important; }
+
+  /* ── Smaller card border-left ─────────────────────────────────── */
+  .monitoring-card-thin-border { border-left-width: 4px !important; }
+
+  /* ── Container-query text utilities ──────────────────────────── */
+  .text-cq-label    { font-size: clamp(8px,  12cqh, 15px); }
+  .text-cq-value    { font-size: clamp(14px, min(28cqh, 8cqw), 38px); }
+  .text-cq-value-md { font-size: clamp(11px, min(18cqh, 7cqw), 26px); }
+  .text-cq-delta    { font-size: clamp(8px,  12cqh, 14px); }
+  .text-cq-note     { font-size: clamp(8px,  10cqh, 12px); }
+  .text-cq-badge    { font-size: clamp(7px,  9cqh,  12px); }
+  .pad-cq           { padding: clamp(2px, 3cqh, 6px) clamp(4px, 3cqw, 10px); }
+
+  /* ── SavingsOverviewCard ─────────────────────────────────────── */
+  .savings-floating-label    { font-size: clamp(7px, 6cqh, 11px) !important; }
+  .savings-floating-value    { font-size: clamp(9px, 8cqh, 13px) !important; }
+  .savings-row-label         { font-size: clamp(7px, 5cqh, 11px) !important; }
+  .savings-row-amount        { font-size: clamp(11px, min(10cqh, 4cqw), 20px) !important; }
+  .savings-cumulative-label  { font-size: clamp(7px, 5cqh, 11px) !important; }
+  .savings-cumulative-value  { font-size: clamp(13px, min(14cqh, 6cqw), 28px) !important; }
+
+  /* ── EmissionsKpiColumn ──────────────────────────────────────── */
+  .emissions-label { font-size: clamp(7px, min(12cqh, 4.5cqw), 12px) !important; }
+  .emissions-value { font-size: clamp(10px, min(28cqh, 6cqw), 22px) !important; }
+  .emissions-delta { font-size: clamp(7px, min(11cqh, 3cqw), 11px) !important; }
+  .emissions-card  {
+    padding: clamp(2px, min(4cqh, 3cqw), 8px) clamp(4px, min(5cqh, 3.5cqw), 12px) !important;
+    gap: clamp(0px, min(2cqh, 0.8cqw), 4px) !important;
+  }
+
+  /* ── TopNav ──────────────────────────────────────────────────── */
+  .monitoring-topnav { gap: 8px !important; padding-left: 12px !important; padding-right: 12px !important; }
+
+  /* ── Footer ──────────────────────────────────────────────────── */
+  .monitoring-footer { padding-top: 4px !important; padding-bottom: 4px !important; }
 }
 
 @keyframes spin {

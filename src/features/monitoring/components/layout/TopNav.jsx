@@ -16,8 +16,8 @@ export function TopNav() {
   const { toggleSideNav, isSideNavOpen } = useMonitoringUi();
 
   return (
-    <header className="monitoring-topnav relative flex h-[65px] items-center gap-[14px] px-6">
-      <div className="flex h-[51px] w-[195px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-white p-[3px]">
+    <header className="monitoring-topnav relative flex h-[65px] items-center gap-[clamp(8px,1vw,14px)] px-[clamp(12px,1.2vw,24px)]">
+      <div className="flex h-[51px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-white p-[3px]" style={{ width: "clamp(140px, 14vw, 195px)" }}>
         <img
           src={LOGO_SRC}
           alt="Green Power"
@@ -32,8 +32,8 @@ export function TopNav() {
         aria-label={isSideNavOpen ? "Close main menu" : "Open main menu"}
         className={
           isSideNavOpen
-            ? "flex h-9 w-[166px] shrink-0 items-center gap-2 rounded-[6px] bg-[#08b577] px-4 text-white transition hover:brightness-110"
-            : "flex h-9 w-[166px] shrink-0 items-center gap-2 rounded-[6px] bg-gp-emerald-800 px-4 text-white transition hover:bg-gp-emerald-700"
+            ? "flex h-9 shrink-0 items-center gap-2 rounded-[6px] bg-[#08b577] px-3 text-white transition hover:brightness-110"
+            : "flex h-9 shrink-0 items-center gap-2 rounded-[6px] bg-gp-emerald-800 px-3 text-white transition hover:bg-gp-emerald-700"
         }
       >
         <img
