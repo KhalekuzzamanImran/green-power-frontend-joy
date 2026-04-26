@@ -21,7 +21,7 @@ function FloatingInfo({ Icon, label, value, sizing = "lg" }) {
   const isSm = sizing === "sm";
   return (
     <div
-      className="flex items-center rounded-[clamp(10px,7cqh,16px)] bg-white shadow-[0_0_20px_rgba(0,0,0,0.3)]"
+      className="savings-floating-card flex items-center rounded-xl bg-white shadow-[0_0_20px_rgba(0,0,0,0.3)]"
       style={{
         gap: "clamp(6px, 3cqw, 12px)",
         padding: "clamp(5px, 3cqh, 10px) clamp(6px, 3cqw, 10px)",
@@ -29,7 +29,7 @@ function FloatingInfo({ Icon, label, value, sizing = "lg" }) {
       }}
     >
       <div
-        className="grid shrink-0 place-items-center rounded-[clamp(4px,3cqh,10px)] text-white"
+        className="savings-floating-icon grid shrink-0 place-items-center rounded-lg text-white"
         style={{
           width: isSm ? "clamp(22px, 14cqh, 34px)" : "clamp(32px, 24cqh, 52px)",
           height: isSm ? "clamp(22px, 14cqh, 34px)" : "clamp(32px, 24cqh, 52px)",
@@ -58,7 +58,7 @@ function FloatingInfo({ Icon, label, value, sizing = "lg" }) {
 
 function LeftMapPanel({ site }) {
   return (
-    <div className="relative basis-[37.2%] shrink-0 overflow-hidden border-l-[7px] border-[#4f39f6]">
+    <div className="savings-map-panel relative basis-[37.2%] shrink-0 overflow-hidden border-l-[7px] border-[#4f39f6]">
       {/* Map with rounded inset */}
       <div
         className="absolute overflow-hidden"
@@ -94,7 +94,7 @@ function SavingsRow({ Icon, gradient, label, amount, valueColor }) {
   return (
     <div className="flex items-center" style={{ gap: "clamp(8px, 4cqw, 14px)" }}>
       <div
-        className="grid shrink-0 place-items-center rounded-[clamp(6px,6cqh,12px)] text-white"
+        className="savings-row-icon grid shrink-0 place-items-center rounded-xl text-white"
         style={{
           width: "clamp(38px, 30cqh, 68px)",
           height: "clamp(38px, 30cqh, 68px)",
@@ -134,7 +134,7 @@ function SavingsRow({ Icon, gradient, label, amount, valueColor }) {
 function MiddlePanel({ savings }) {
   return (
     <div
-      className="flex basis-[29%] shrink-0 flex-col justify-center border-l border-[#e4ffee]"
+      className="savings-middle-panel flex basis-[29%] shrink-0 flex-col justify-center border-l border-[#e4ffee]"
       style={{
         padding: "clamp(10px, 6cqh, 18px) clamp(12px, 5cqw, 22px)",
         gap: "clamp(10px, 12cqh, 28px)",
@@ -163,7 +163,7 @@ function MiddlePanel({ savings }) {
 function CumulativePanel({ savings }) {
   return (
     <div
-      className="flex basis-[33.8%] shrink-0 flex-col items-center justify-center rounded-r-[10px]"
+      className="savings-cumul-panel flex basis-[33.8%] shrink-0 flex-col items-center justify-center rounded-r-[10px]"
       style={{
         backgroundImage: "linear-gradient(180deg, #d8fff0 0%, #ffffff 100%)",
         padding: "clamp(10px, 6cqh, 20px) clamp(12px, 4cqw, 22px)",
@@ -171,7 +171,7 @@ function CumulativePanel({ savings }) {
       }}
     >
       <div
-        className="grid place-items-center rounded-[clamp(5px,5cqh,12px)] text-white"
+        className="savings-cumul-icon grid place-items-center rounded-xl text-white"
         style={{
           width: "clamp(28px, 20cqh, 52px)",
           height: "clamp(28px, 20cqh, 52px)",
@@ -207,7 +207,7 @@ export function SavingsOverviewCard() {
   const { site, savings } = data;
 
   return (
-    <div className="monitoring-card cq-card relative flex h-full min-h-0 min-w-0 overflow-hidden">
+    <div className="monitoring-card cq-card savings-card-root relative flex h-full min-h-0 min-w-0 overflow-hidden">
       <LeftMapPanel site={site} />
       <MiddlePanel savings={savings} />
       <CumulativePanel savings={savings} />

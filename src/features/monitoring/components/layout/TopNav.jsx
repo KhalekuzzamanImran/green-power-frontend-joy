@@ -9,7 +9,7 @@ const MENU_GRIP_SRC = "/assets/monitoring/topnav/menu-grip.svg";
 const MENU_CLOSE_SRC = "/assets/monitoring/topnav/menu-close.svg";
 
 function Divider() {
-  return <span className="h-8 w-px shrink-0 bg-gp-slate-600" aria-hidden />;
+  return <span className="topnav-divider h-8 w-px shrink-0 bg-gp-slate-600" aria-hidden />;
 }
 
 export function TopNav() {
@@ -17,7 +17,7 @@ export function TopNav() {
 
   return (
     <header className="monitoring-topnav relative flex h-[65px] items-center gap-[clamp(8px,1vw,14px)] px-[clamp(12px,1.2vw,24px)]">
-      <div className="flex h-[51px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-white p-[3px]" style={{ width: "clamp(140px, 14vw, 195px)" }}>
+      <div className="topnav-logo flex h-[51px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-white p-[3px]" style={{ width: "clamp(140px, 14vw, 195px)" }}>
         <img
           src={LOGO_SRC}
           alt="Green Power"
@@ -42,22 +42,19 @@ export function TopNav() {
           aria-hidden
           className="h-4 w-4"
         />
-        <span className="text-[14px] font-medium leading-[20px] whitespace-nowrap">
+        <span className="topnav-btn-label text-[14px] font-medium leading-[20px] whitespace-nowrap">
           Grid Tied Home
         </span>
       </button>
 
-      <Divider />
-
-      <AlertsTicker />
-
-      <Divider />
-
-      <TimeDisplay />
-
-      <Divider />
-
-      <WeatherWidget />
+      <div className="topnav-extras flex flex-1 items-center gap-[clamp(8px,1vw,14px)]">
+        <Divider />
+        <AlertsTicker />
+        <Divider />
+        <TimeDisplay />
+        <Divider />
+        <WeatherWidget />
+      </div>
 
       <UserMenu />
     </header>

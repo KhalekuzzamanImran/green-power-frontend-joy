@@ -11,7 +11,7 @@ export function DashboardLayout({ children }) {
     <MonitoringUiProvider>
       <div className="monitoring-root">
         <TopNav />
-        <section className="relative min-h-0 min-w-0 overflow-hidden">
+        <section className="monitoring-content relative min-h-0 min-w-0 overflow-hidden">
           <SideNav onLogout={logout} />
           {children}
         </section>

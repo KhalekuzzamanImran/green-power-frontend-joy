@@ -35,7 +35,7 @@ export function UserMenu() {
   }, [open]);
 
   return (
-    <div className="relative shrink-0" ref={ref}>
+    <div className="topnav-user relative shrink-0" ref={ref}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

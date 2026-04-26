@@ -10,42 +10,34 @@ import { DayLoadCurveChart } from "./charts/DayLoadCurveChart";
 export function MonitoringDashboard() {
   return (
     <div className="monitoring-grid">
-      <div style={{ gridColumn: "1 / 2", gridRow: "1 / 2", minHeight: 0, minWidth: 0 }}>
+      <div className="mgrid-gen">
         <GenerationKpiStack />
       </div>
-      <div style={{ gridColumn: "2 / 3", gridRow: "1 / 2", minHeight: 0, minWidth: 0 }}>
+      <div className="mgrid-savings">
         <SavingsOverviewCard />
       </div>
-      <div style={{ gridColumn: "3 / 4", gridRow: "1 / 2", minHeight: 0, minWidth: 0 }}>
+      <div className="mgrid-air">
         <AirQualityGrid />
       </div>
 
-      <div style={{ gridColumn: "1 / 2", gridRow: "2 / 3", minHeight: 0, minWidth: 0 }}>
+      <div className="mgrid-emis">
         <EmissionsKpiColumn />
       </div>
-      <div style={{ gridColumn: "2 / 3", gridRow: "2 / 3", minHeight: 0, minWidth: 0 }}>
+      <div className="mgrid-pflow">
         <PowerFlowBoard />
       </div>
-      <div style={{ gridColumn: "3 / 4", gridRow: "2 / 3", minHeight: 0, minWidth: 0 }}>
+      <div className="mgrid-fleet">
         <FleetPerformanceChart />
       </div>
 
-      <div
-        style={{
-          gridColumn: "1 / -1",
-          gridRow: "3 / 4",
-          minHeight: 0,
-          minWidth: 0,
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "inherit",
-        }}
-      >
-        <div style={{ minHeight: 0, minWidth: 0 }}>
-          <SolarGenerationChart />
-        </div>
-        <div style={{ minHeight: 0, minWidth: 0 }}>
-          <DayLoadCurveChart />
+      <div className="mgrid-charts">
+        <div className="mgrid-charts-inner">
+          <div className="mgrid-chart-item">
+            <SolarGenerationChart />
+          </div>
+          <div className="mgrid-chart-item">
+            <DayLoadCurveChart />
+          </div>
         </div>
       </div>
     </div>
