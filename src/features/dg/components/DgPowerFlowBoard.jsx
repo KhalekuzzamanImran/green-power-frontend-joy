@@ -22,7 +22,7 @@ const EDGE_DEFS = [
     source: "generator", 
     target: "eldc", 
     sourceHandle: "source-right", 
-    targetHandle: "target-generator", // ensure ELDC node handles this correctly
+    targetHandle: "target-gen", // ensure ELDC node handles this correctly
     colorKey: "generator", 
     sourceKey: "generator" 
   },
