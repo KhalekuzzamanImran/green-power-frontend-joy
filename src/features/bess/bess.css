@@ -1,0 +1,295 @@
+/* ═══════════════════════════════════════════════════════════════════
+   BESS Source Dashboard — page-specific styles
+   Separated from global styles.css per project convention.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Main grid ─────────────────────────────────────────────── */
+.bess-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "kpi1   kpi1   kpi1   kpi1   kpi1"
+    "kpi2   kpi2   kpi2   kpi2   kpi2"
+    "pflow  pflow  pflow  chart  chart"
+    "month  month  month  month  month";
+  gap: clamp(8px, 0.8vw, 15px);
+  padding: clamp(8px, 0.8vw, 15px);
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.bess-kpi-row1  { grid-area: kpi1; }
+.bess-kpi-row2  { grid-area: kpi2; }
+.bess-pflow     { grid-area: pflow;  min-height: 0; min-width: 0; }
+.bess-realtime  { grid-area: chart;  min-height: 0; min-width: 0; }
+.bess-monthly   { grid-area: month;  min-height: 0; min-width: 0; }
+
+/* ── KPI row (5-card strip) ──────────────────────────────── */
+.bess-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(8px, 0.8vw, 15px);
+  min-height: 0;
+}
+
+/* ── KPI card ──────────────────────────────────────────────── */
+.bess-kpi-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 8px;
+  border-left: 6px solid #f5d103;
+  box-shadow: 32px 0 32px rgba(60, 71, 90, 0.04);
+  padding: clamp(8px, 0.8vw, 14px) clamp(12px, 1vw, 22px);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.bess-kpi-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.bess-kpi-card__label {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(9px, 2.8cqw, 12px);
+  line-height: 1.5;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #3d4a41;
+}
+
+.bess-kpi-card__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(9px, 2.5cqw, 12px);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bess-kpi-card__delta--down { color: #f50000; }
+.bess-kpi-card__delta--up   { color: #008e35; }
+
+.bess-kpi-card__value {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: clamp(18px, 7cqw, 30px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  color: #dabb06;
+  margin: 2px 0;
+}
+
+.bess-kpi-card__note {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: clamp(8px, 2.2cqw, 10px);
+  line-height: 1.5;
+  color: #3d4a41;
+}
+
+/* Row 2 cards — green accent variant */
+.bess-kpi-card--green {
+  border-left-color: #22c55e;
+}
+.bess-kpi-card--green .bess-kpi-card__value {
+  color: #15803d;
+}
+
+/* ── Power flow card ─────────────────────────────────────── */
+.bess-pflow-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(17, 24, 40, 0.04);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(10px, 1vw, 20px);
+}
+
+.bess-pflow-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(8px, 1vw, 16px);
+  padding-bottom: clamp(6px, 0.6vw, 12px);
+  flex-wrap: wrap;
+}
+
+.bess-pflow-title h3 {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: clamp(14px, 1.05vw, 20px);
+  line-height: 1.2;
+  color: #191c1e;
+  margin: 0;
+}
+
+.bess-pflow-title p {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: clamp(10px, 0.78vw, 13px);
+  line-height: 1.3;
+  color: #3d4a41;
+  margin: 0;
+}
+
+.bess-status-pills {
+  display: flex;
+  gap: clamp(6px, 0.6vw, 12px);
+  flex-wrap: wrap;
+}
+
+.bess-status-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: clamp(8px, 0.6vw, 14px) clamp(14px, 1vw, 22px);
+  min-width: 120px;
+  text-align: center;
+}
+
+.bess-status-pill__label {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(10px, 0.8vw, 14px);
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.bess-status-pill__value {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(14px, 1.1vw, 19px);
+  line-height: 1;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.bess-pflow-diagram {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  min-height: clamp(180px, 28vh, 500px);
+}
+
+/* ── Chart cards (shared base) ───────────────────────────── */
+.bess-chart-card {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 0.514px 0.514px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(10px, 1vw, 16px);
+}
+
+.bess-chart-header {
+  margin-bottom: 4px;
+}
+
+.bess-chart-header h3 {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.4;
+  color: #191c1e;
+  margin: 0;
+}
+
+.bess-chart-header p {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: clamp(10px, 0.75vw, 12px);
+  line-height: 1.3;
+  color: #3d4a41;
+  margin: 0;
+}
+
+.bess-chart-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE — screens smaller than 1366px
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 1365px) {
+  .bess-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "kpi1   kpi1"
+      "kpi2   kpi2"
+      "pflow  chart"
+      "month  month";
+    height: auto;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .bess-kpi-row {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .bess-pflow  { min-height: 380px; }
+  .bess-realtime { min-height: 380px; }
+  .bess-monthly { min-height: 260px; }
+}
+
+@media (max-width: 1023px) {
+  .bess-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "kpi1"
+      "kpi2"
+      "pflow"
+      "chart"
+      "month";
+  }
+
+  .bess-kpi-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bess-pflow  { min-height: 420px; }
+  .bess-realtime { min-height: 320px; }
+  .bess-monthly { min-height: 260px; }
+}
+
+@media (max-width: 767px) {
+  .bess-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bess-kpi-card__label  { font-size: clamp(9px, 3vw, 13px); }
+  .bess-kpi-card__value  { font-size: clamp(18px, 6vw, 28px); }
+  .bess-kpi-card__note   { font-size: clamp(8px, 2.5vw, 11px); }
+  .bess-kpi-card__delta  { font-size: clamp(9px, 2.5vw, 12px); }
+
+  .bess-status-pill { min-width: 100px; }
+}

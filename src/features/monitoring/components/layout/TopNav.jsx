@@ -1,3 +1,4 @@
+import { useLocation } from "react-router";
 import { useMonitoringUi } from "../../context/MonitoringUiContext";
 import { AlertsTicker } from "./AlertsTicker";
 import { TimeDisplay } from "./TimeDisplay";
@@ -14,6 +15,9 @@ function Divider() {
 
 export function TopNav() {
   const { toggleSideNav, isSideNavOpen } = useMonitoringUi();
+  const location = useLocation();
+
+  const label = location.pathname === "/dashboard/bess" ? "BESS Source" : "Grid Tied Home";
 
   return (
     <header className="monitoring-topnav relative flex h-[65px] items-center gap-[clamp(8px,1vw,14px)] px-[clamp(12px,1.2vw,24px)]">
@@ -43,7 +47,7 @@ export function TopNav() {
           className="h-4 w-4"
         />
         <span className="topnav-btn-label text-[14px] font-medium leading-[20px] whitespace-nowrap">
-          Grid Tied Home
+          {label}
         </span>
       </button>
 

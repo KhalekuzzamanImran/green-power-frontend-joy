@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
 import {
   AlertCircle,
   BatteryCharging,
@@ -171,15 +172,35 @@ export function SideNav({ onLogout }) {
   const { isSideNavOpen, closeSideNav } = useMonitoringUi();
   const { data } = useMonitoringData();
   const { sideNav } = data;
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const [activeKey, setActiveKey] = useState(sideNav.activeKey);
+  // Determine active key from current route path
+  const activeKey = useMemo(() => {
+    const path = location.pathname;
+    if (path === "/dashboard/bess") return "bess";
+    if (path === "/dashboard") return "grid-tied-home";
+    return sideNav.activeKey; // fallback
+  }, [location.pathname, sideNav.activeKey]);
+
   const [expandedSet, setExpandedSet] = useState(
     () => new Set(sideNav.items.filter((i) => i.defaultOpen).map((i) => i.key)),
   );
 
+  // Auto-expand "Grid Tied Home" if we are on a child route like /dashboard/bess
+  useEffect(() => {
+    if (activeKey === "bess" || activeKey === "solar" || activeKey === "grid" || activeKey === "dg") {
+      setExpandedSet((prev) => {
+        const next = new Set(prev);
+        next.add("grid-tied-home");
+        return next;
+      });
+    }
+  }, [activeKey]);
+
   const handleToggle = (item) => {
     if (!item.expandable) {
-      setActiveKey(item.key);
+      if (item.key === "grid-tied-home") navigate("/dashboard");
       closeSideNav();
       return;
     }
@@ -192,7 +213,10 @@ export function SideNav({ onLogout }) {
   };
 
   const handleSelect = (key) => {
-    setActiveKey(key);
+    if (key === "bess") navigate("/dashboard/bess");
+    else if (key === "solar") navigate("/dashboard/solar");
+    else if (key === "grid") navigate("/dashboard/grid");
+    else if (key === "dg") navigate("/dashboard/dg");
     closeSideNav();
   };
 
