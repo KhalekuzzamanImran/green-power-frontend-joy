@@ -17,7 +17,9 @@ export function TopNav() {
   const { toggleSideNav, isSideNavOpen } = useMonitoringUi();
   const location = useLocation();
 
-  const label = location.pathname === "/dashboard/bess" ? "BESS Source" : "Grid Tied Home";
+  let label = "Grid Tied Home";
+  if (location.pathname === "/dashboard/bess") label = "BESS Source";
+  if (location.pathname === "/dashboard/grid") label = "Grid Source";
 
   return (
     <header className="monitoring-topnav relative flex h-[65px] items-center gap-[clamp(8px,1vw,14px)] px-[clamp(12px,1.2vw,24px)]">
