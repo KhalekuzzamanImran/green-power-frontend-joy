@@ -8,6 +8,7 @@ import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
 import { ClientDashboardPage } from "../pages/dashboard/ClientDashboardPage";
 import { BessSourcePage } from "../pages/dashboard/BessSourcePage";
 import { GridSourcePage } from "../pages/dashboard/GridSourcePage";
+import { DgSourcePage } from "../pages/dashboard/DgSourcePage";
 
 function PublicLayout() {
   return (
@@ -43,6 +44,7 @@ export function AppRouter() {
         <Route path="/dashboard" element={<ClientDashboardPage />} />
         <Route path="/dashboard/bess" element={<BessSourcePage />} />
         <Route path="/dashboard/grid" element={<GridSourcePage />} />
+        <Route path="/dashboard/dg" element={<DgSourcePage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -20,6 +20,7 @@ export function TopNav() {
   let label = "Grid Tied Home";
   if (location.pathname === "/dashboard/bess") label = "BESS Source";
   if (location.pathname === "/dashboard/grid") label = "Grid Source";
+  if (location.pathname === "/dashboard/dg") label = "DG Source";
 
   return (
     <header className="monitoring-topnav relative flex h-[65px] items-center gap-[clamp(8px,1vw,14px)] px-[clamp(12px,1.2vw,24px)]">
