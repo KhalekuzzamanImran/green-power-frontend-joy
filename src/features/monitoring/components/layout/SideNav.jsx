@@ -175,10 +175,12 @@ export function SideNav({ onLogout }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Determine active key from current route path
   const activeKey = useMemo(() => {
     const path = location.pathname;
     if (path === "/dashboard/bess") return "bess";
+    if (path === "/dashboard/grid") return "grid";
+    if (path === "/dashboard/dg") return "dg";
+    if (path === "/dashboard/solar") return "solar";
     if (path === "/dashboard") return "grid-tied-home";
     return sideNav.activeKey; // fallback
   }, [location.pathname, sideNav.activeKey]);
