@@ -11,6 +11,7 @@ import { GridSourcePage } from "../pages/dashboard/GridSourcePage";
 import { DgSourcePage } from "../pages/dashboard/DgSourcePage";
 import { SolarSourcePage } from "../pages/dashboard/SolarSourcePage";
 import { AlertsPage } from "../pages/dashboard/AlertsPage";
+import { SupportPage } from "../pages/dashboard/SupportPage";
 
 function PublicLayout() {
   return (
@@ -49,6 +50,7 @@ export function AppRouter() {
         <Route path="/dashboard/dg" element={<DgSourcePage />} />
         <Route path="/dashboard/solar" element={<SolarSourcePage />} />
         <Route path="/dashboard/alerts" element={<AlertsPage />} />
+        <Route path="/dashboard/support" element={<SupportPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

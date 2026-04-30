@@ -182,6 +182,7 @@ export function SideNav({ onLogout }) {
     if (path === "/dashboard/dg") return "dg";
     if (path === "/dashboard/solar") return "solar";
     if (path === "/dashboard/alerts") return "alerts";
+    if (path === "/dashboard/support") return "support";
     if (path === "/dashboard") return "grid-tied-home";
     return sideNav.activeKey; // fallback
   }, [location.pathname, sideNav.activeKey]);
@@ -205,6 +206,7 @@ export function SideNav({ onLogout }) {
     if (!item.expandable) {
       if (item.key === "grid-tied-home") navigate("/dashboard");
       else if (item.key === "alerts") navigate("/dashboard/alerts");
+      else if (item.key === "support") navigate("/dashboard/support");
       closeSideNav();
       return;
     }
