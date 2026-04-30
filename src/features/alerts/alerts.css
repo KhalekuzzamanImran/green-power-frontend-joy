@@ -6,7 +6,7 @@
 .alerts-dash-layout {
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 1.5vw, 24px);
+  gap: clamp(12px, 1vw, 16px);
   padding: clamp(8px, 0.8vw, 15px);
   min-height: 0;
   height: 100%;
@@ -111,19 +111,21 @@
   min-height: 0;
 }
 
-.alerts-header {
+.alerts-header-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: clamp(12px, 1.2vw, 20px) clamp(16px, 1.5vw, 24px);
-  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .alerts-header__title h1 {
   font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
   font-weight: 700;
   font-size: clamp(18px, 1.5vw, 24px);
-  color: #ff512f; /* Alert Management orange/red branding */
+  color: #ff512f;
   margin: 0 0 4px 0;
 }
 
@@ -180,8 +182,9 @@
   align-items: center;
   gap: 16px;
   padding: clamp(12px, 1.2vw, 20px) clamp(16px, 1.5vw, 24px);
-  border-bottom: 1px solid #e5e7eb;
-  background: #f9fafb;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .alerts-search {
@@ -270,7 +273,85 @@
   cursor: pointer;
 }
 
+/* ── Selection Tab ────────────────────────────────────────── */
+.alerts-selection-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  border-left: 4px solid #2563eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.alerts-selection-tab__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alerts-selection-tab__icon {
+  color: #2563eb;
+  display: flex;
+}
+
+.alerts-selection-tab__text {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #2563eb;
+}
+
+.alerts-selection-tab__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alerts-sel-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  transition: opacity 0.2s;
+}
+
+.alerts-sel-btn:hover {
+  opacity: 0.9;
+}
+
+.alerts-sel-btn--ack { background: #10b981; }
+.alerts-sel-btn--del { background: #ef4444; }
+.alerts-sel-btn--cancel { background: #9ca3af; }
+
 /* ── Table ────────────────────────────────────────────────── */
+.alerts-table-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: clamp(12px, 1vw, 16px);
+}
+
+.alerts-table-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
 .alerts-table-container {
   flex: 1;
   overflow: auto;
