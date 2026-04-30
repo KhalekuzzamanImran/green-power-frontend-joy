@@ -162,6 +162,26 @@
     width: 100%;
   }
 
+  .residence-grid {
+    display: grid;
+    grid-template-columns: 253fr 877fr 335fr; /* match main dashboard column proportions */
+    /* 4 rows: row1 = air strip, row2 = remainder of site/kpis, row3 = emis/pflow, row4 = charts.
+       Site & KPIs span rows 1+2 (= 201fr — same as main).
+       Fleet spans rows 2+3 — extends up under air, much taller than main's fleet row. */
+    grid-template-rows: 85fr 116fr 463fr 264fr;
+    grid-template-areas:
+      "gen     savings  air"
+      "gen     savings  fleet"
+      "emis    pflow    fleet"
+      "charts  charts   charts";
+    gap: clamp(8px, 0.8vw, 20px);
+    padding: clamp(8px, 0.8vw, 20px);
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    width: 100%;
+  }
+
   /* ── Grid area assignments ──────────────────────────────────── */
   .mgrid-gen     { grid-area: gen;     min-height: 0; min-width: 0; }
   .mgrid-savings { grid-area: savings; min-height: 0; min-width: 0; }
@@ -230,7 +250,7 @@
    Screens >1500px keep the original utility values. */
 @media (max-width: 1500px) {
   /* ── Grid layout ─────────────────────────────────────────────── */
-  .monitoring-grid {
+  .monitoring-grid, .residence-grid {
     gap: clamp(4px, 0.5vw, 10px);
     padding: clamp(4px, 0.5vw, 10px);
   }
@@ -329,7 +349,7 @@
   .savings-map-panel > div:first-child { inset: 5px !important; border-radius: 8px !important; }
   .savings-map-panel > div:last-child  { padding: 8px !important; }
 
-  .monitoring-grid {
+  .monitoring-grid, .residence-grid {
     grid-template-columns: 1fr 2fr;
     grid-template-rows: auto;
     height: auto;
@@ -390,7 +410,7 @@
    Single-column stacked layout.
    ═══════════════════════════════════════════════════════════════════ */
 @media (max-width: 767px) {
-  .monitoring-grid {
+  .monitoring-grid, .residence-grid {
     grid-template-columns: 1fr;
     grid-template-areas:
       "gen"
@@ -406,7 +426,7 @@
   }
 
   /* Prevent any grid child from exceeding viewport */
-  .monitoring-grid > * {
+  .monitoring-grid > *, .residence-grid > * {
     max-width: 100%;
     overflow-x: hidden;
   }

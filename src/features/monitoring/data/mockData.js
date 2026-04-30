@@ -209,7 +209,25 @@ export const mockMonitoring = {
         { id: "load-common", label: "Loads", value: "606.7 kW", status: "online" },
       ],
       eldc: { status: "online" },
-    }
+    },
+    airQuality: [
+      { key: "pm1", label: "PM-1.0", unit: "ug/m3", value: 500, threshold: "< 300" },
+      { key: "humidity", label: "HUMIDITY", unit: "°C | °F", value: 50, sub: "Wind: 11 km/h" },
+    ],
+    emissions: [
+      { key: "coal", label: "STD Coal Savings", value: 25, unit: "kg", delta: 30.4, progress: 58 },
+      { key: "co2", label: "Reduction CO₂ Emis", value: 30, unit: "kg", delta: 12.4, progress: 78 },
+      { key: "so2", label: "Reducing SO₂ Emis", value: 50, unit: "kg", delta: 14.7, progress: 51 },
+      { key: "nox", label: "NO₂ Reduction", value: 50, unit: "kg", delta: 17.0, progress: 78 },
+    ],
+    fleet: {
+      vsYesterdayPct: 4.2,
+      series: [
+        { period: "TODAY",      grid: 33, dgSet: 81, pv: 51 },
+        { period: "MONTHLY",    grid: 47, dgSet: 88, pv: 52 },
+        { period: "CUMULATIVE", grid: 44, dgSet: 23, pv: 89 },
+      ],
+    },
   },
   solarCurve,
   dayLoad,

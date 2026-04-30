@@ -71,11 +71,12 @@ function EmissionsCard({ data }) {
   );
 }
 
-export function EmissionsKpiColumn() {
+export function EmissionsKpiColumn({ items }) {
   const { data } = useMonitoringData();
+  const list = items ?? data.emissions;
   return (
     <div className="kpi-stack flex h-full min-h-0 min-w-0 flex-col gap-2">
-      {data.emissions.map((e) => (
+      {list.map((e) => (
         <EmissionsCard key={e.key} data={e} />
       ))}
     </div>

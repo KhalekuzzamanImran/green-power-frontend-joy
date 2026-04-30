@@ -1,16 +1,21 @@
-import { AirQualityGrid } from "./kpi/AirQualityGrid";
 import { EmissionsKpiColumn } from "./kpi/EmissionsKpiColumn";
-import { FleetPerformanceChart } from "./fleet/FleetPerformanceChart";
 import { SolarGenerationChart } from "./charts/SolarGenerationChart";
 import { DayLoadCurveChart } from "./charts/DayLoadCurveChart";
 
 import { ResidenceSiteCard } from "./residence/ResidenceSiteCard";
 import { ResidenceKpiGrid } from "./residence/ResidenceKpiGrid";
 import { ResidencePowerFlowBoard } from "./residence/ResidencePowerFlowBoard";
+import { ResidenceAirQualityGrid } from "./residence/ResidenceAirQualityGrid";
+import { ResidenceFleetChart } from "./residence/ResidenceFleetChart";
+
+import { useMonitoringData } from "../hooks/useMonitoringData";
 
 export function ResidenceDashboard() {
+  const { data } = useMonitoringData();
+  const emissions = data.residence?.emissions ?? data.emissions;
+
   return (
-    <div className="monitoring-grid">
+    <div className="residence-grid">
       <div className="mgrid-gen">
         <ResidenceSiteCard />
       </div>
@@ -18,17 +23,17 @@ export function ResidenceDashboard() {
         <ResidenceKpiGrid />
       </div>
       <div className="mgrid-air">
-        <AirQualityGrid />
+        <ResidenceAirQualityGrid />
       </div>
 
       <div className="mgrid-emis">
-        <EmissionsKpiColumn />
+        <EmissionsKpiColumn items={emissions} />
       </div>
       <div className="mgrid-pflow">
         <ResidencePowerFlowBoard />
       </div>
       <div className="mgrid-fleet">
-        <FleetPerformanceChart />
+        <ResidenceFleetChart />
       </div>
 
       <div className="mgrid-charts">
