@@ -1,0 +1,122 @@
+import { useEffect, useMemo, useRef } from "react";
+import { ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
+
+import { useMonitoringData } from "../../hooks/useMonitoringData";
+import { buildFlowGraph } from "../powerflow/telemetryUtils";
+import { TopStatStrip } from "../powerflow/TopStatStrip";
+import { InverterSelector } from "../powerflow/InverterSelector";
+import { SourceNode } from "../powerflow/nodes/SourceNode";
+import { EldcNode } from "../powerflow/nodes/EldcNode";
+import { LoadNode } from "../powerflow/nodes/LoadNode";
+import { AnimatedFlowEdge } from "../powerflow/edges/AnimatedFlowEdge";
+
+const nodeTypes = {
+  source: SourceNode,
+  eldc: EldcNode,
+  load: LoadNode,
+};
+
+const edgeTypes = {
+  animatedFlow: AnimatedFlowEdge,
+};
+
+// Default edge options — smoothstep-like behavior is handled by the custom edge.
+const defaultEdgeOptions = {
+  type: "animatedFlow",
+};
+
+const FIT_VIEW_OPTIONS = { padding: 0.15 };
+
+function FitViewOnResize({ containerRef }) {
+  const { fitView } = useReactFlow();
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        fitView({ padding: 0.15, duration: 200 });
+      });
+    });
+    observer.observe(node);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [containerRef, fitView]);
+
+  return null;
+}
+
+export function ResidencePowerFlowBoard() {
+  const { data } = useMonitoringData();
+  const powerFlow = data.residence?.powerFlow || data.powerFlow;
+  const chartRef = useRef(null);
+
+  const { nodes, edges } = useMemo(
+    () => buildFlowGraph(powerFlow),
+    [powerFlow]
+  );
+
+  return (
+    <div
+      className="monitoring-card cq-card flex h-full min-h-0 min-w-0 flex-col"
+      style={{ padding: "clamp(8px, 1vw, 20px)" }}
+    >
+      <div
+        className="pf-header flex items-center justify-between"
+        style={{
+          gap: "clamp(8px, 1vw, 20px)",
+          paddingBottom: "clamp(6px, 0.6vw, 14px)",
+        }}
+      >
+        <div className="flex min-w-0 items-center" style={{ gap: "clamp(8px, 1vw, 20px)" }}>
+          <div className="min-w-0">
+            <h3 className="text-fluid-lg font-semibold text-gp-slate-800">
+              Power Flow Diagram
+            </h3>
+            <p className="pf-subtitle text-fluid-xs text-gp-slate-500">Real-time data flow</p>
+          </div>
+        </div>
+        <div className="pf-stat-strip min-w-0">
+          <TopStatStrip kpis={powerFlow.kpis} />
+        </div>
+      </div>
+
+      <div ref={chartRef} className="pf-diagram relative flex-1 min-h-0" style={{ minHeight: "clamp(180px, 28vh, 600px)" }}>
+        <ReactFlowProvider>
+          <FitViewOnResize containerRef={chartRef} />
+          <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            nodeTypes={nodeTypes}
+            edgeTypes={edgeTypes}
+            defaultEdgeOptions={defaultEdgeOptions}
+            fitView
+            fitViewOptions={FIT_VIEW_OPTIONS}
+            minZoom={0.1}
+            /* ── Disable all interactivity ────────────────────────── */
+            nodesDraggable={false}
+            nodesConnectable={false}
+            nodesFocusable={false}
+            edgesFocusable={false}
+            elementsSelectable={false}
+            panOnDrag={false}
+            panOnScroll={false}
+            zoomOnScroll={false}
+            zoomOnPinch={false}
+            zoomOnDoubleClick={false}
+            preventScrolling={false}
+            /* ── Hide default controls / attribution ──────────────── */
+            proOptions={{ hideAttribution: true }}
+          />
+        </ReactFlowProvider>
+      </div>
+    </div>
+  );
+}

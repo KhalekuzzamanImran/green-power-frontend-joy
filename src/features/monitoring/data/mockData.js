@@ -172,6 +172,45 @@ export const mockMonitoring = {
       { period: "TOTAL", grid: 45, dgSet: 12, pv: 34 },
     ],
   },
+  residence: {
+    site: {
+      name: "XYZ Limited\nIndustrial Complex,\nSector 62",
+      cod: "01/01/2026",
+      mapImage: "/assets/monitoring/site/site-map.png",
+    },
+    billing: {
+      monthlyBill: 15000,
+      solarSavings: 2000,
+    },
+    kpis: [
+      { id: "solar-gen", label: "SOLAR GEN", value: "200 kWh", subLabel: "Goal: 300 kWh", delta: 5.1 },
+      { id: "bess-soc", label: "BESS SOC", value: "78 %", subLabel: "Health: 98%", delta: 5.1 },
+      { id: "estd-bess-backup", label: "ESTD BESS BACKUP", value: "2 hr", subLabel: "Load: 5.5 kW", delta: 5.1 },
+      { id: "dg-generation", label: "DG GENERATION", value: "2 kWh", subLabel: "Today: 15 kWh", delta: 5.1 },
+      { id: "solar-perf-ratio", label: "SOLAR PERF RATIO", value: "85%", subLabel: "Ideal: >90%", delta: 5.1 },
+      { id: "bess-chrg-rate", label: "BESS CHRG / DC RATE", value: "12 kWh", subLabel: "Input: 8 kW", delta: 5.1 },
+      { id: "total-apt-cons", label: "TOTAL APT CONS", value: "1250 kWh", subLabel: "Limit: 1500 kWh", delta: 5.1 },
+      { id: "common-area-cons", label: "COMMON AREA CONS", value: "450 kWh", subLabel: "Limit: 600 kWh", delta: 5.1 },
+    ],
+    powerFlow: {
+      inverterFilter: "All Inverter",
+      kpis: [
+        { key: "solar", label: "Today's Solar", value: "1,847 kWh" },
+        { key: "bess", label: "BESS Discharge", value: "423 kWh" },
+      ],
+      sources: {
+        pv: { kw: 16.3, status: "online", direction: "forward" },
+        bess: { kw: 16.3, status: "online", direction: "forward" },
+        grid: { kw: 16.3, status: "online", direction: "forward" },
+        generator: { kw: 16.3, status: "online", direction: "forward" },
+      },
+      loads: [
+        { id: "load-apt", label: "Loads", value: "606.7 kW", status: "online" },
+        { id: "load-common", label: "Loads", value: "606.7 kW", status: "online" },
+      ],
+      eldc: { status: "online" },
+    }
+  },
   solarCurve,
   dayLoad,
   limits: {
@@ -199,8 +238,7 @@ export const mockMonitoring = {
         key: "residence",
         label: "Residence",
         icon: "residence",
-        expandable: true,
-        children: [],
+        expandable: false,
       },
     ],
     secondary: [

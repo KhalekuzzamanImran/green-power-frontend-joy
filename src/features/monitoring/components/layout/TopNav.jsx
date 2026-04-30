@@ -24,6 +24,7 @@ export function TopNav() {
   if (location.pathname === "/dashboard/solar") label = "Solar Source";
   if (location.pathname === "/dashboard/alerts") label = "All Alert";
   if (location.pathname === "/dashboard/support") label = "Support";
+  if (location.pathname === "/dashboard/residence") label = "Residence";
 
   return (
     <header className="monitoring-topnav relative flex h-[65px] items-center gap-[clamp(8px,1vw,14px)] px-[clamp(12px,1.2vw,24px)]">
