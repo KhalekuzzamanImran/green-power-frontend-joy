@@ -181,6 +181,7 @@ export function SideNav({ onLogout }) {
     if (path === "/dashboard/grid") return "grid";
     if (path === "/dashboard/dg") return "dg";
     if (path === "/dashboard/solar") return "solar";
+    if (path === "/dashboard/alerts") return "alerts";
     if (path === "/dashboard") return "grid-tied-home";
     return sideNav.activeKey; // fallback
   }, [location.pathname, sideNav.activeKey]);
@@ -203,6 +204,7 @@ export function SideNav({ onLogout }) {
   const handleToggle = (item) => {
     if (!item.expandable) {
       if (item.key === "grid-tied-home") navigate("/dashboard");
+      else if (item.key === "alerts") navigate("/dashboard/alerts");
       closeSideNav();
       return;
     }
@@ -219,6 +221,7 @@ export function SideNav({ onLogout }) {
     else if (key === "solar") navigate("/dashboard/solar");
     else if (key === "grid") navigate("/dashboard/grid");
     else if (key === "dg") navigate("/dashboard/dg");
+    else if (key === "alerts") navigate("/dashboard/alerts");
     closeSideNav();
   };
 
@@ -268,11 +271,13 @@ export function SideNav({ onLogout }) {
           <div className="my-[10px] h-px w-full bg-gp-emerald-900" />
 
           {sideNav.secondary.map((item) => (
-            <PrimaryInactiveRow
+            <PrimaryItem
               key={item.key}
               item={item}
-              isOpen={false}
-              onToggle={() => handleToggle(item)}
+              activeKey={activeKey}
+              expandedSet={expandedSet}
+              onToggle={handleToggle}
+              onSelect={handleSelect}
             />
           ))}
         </nav>
