@@ -183,6 +183,7 @@ export function SideNav({ onLogout }) {
     if (path === "/dashboard/solar") return "solar";
     if (path === "/dashboard/alerts") return "alerts";
     if (path === "/dashboard/support") return "support";
+    if (path === "/dashboard/residence/apartment") return "apartment";
     if (path === "/dashboard/residence") return "residence";
     if (path === "/dashboard") return "grid-tied-home";
     return sideNav.activeKey; // fallback
@@ -201,6 +202,13 @@ export function SideNav({ onLogout }) {
         return next;
       });
     }
+    if (activeKey === "apartment") {
+      setExpandedSet((prev) => {
+        const next = new Set(prev);
+        next.add("residence");
+        return next;
+      });
+    }
   }, [activeKey]);
 
   const handleToggle = (item) => {
@@ -212,6 +220,8 @@ export function SideNav({ onLogout }) {
       closeSideNav();
       return;
     }
+    // Expandable parent: also navigate when the parent has its own page
+    if (item.key === "residence") navigate("/dashboard/residence");
     setExpandedSet((prev) => {
       const next = new Set(prev);
       if (next.has(item.key)) next.delete(item.key);
@@ -226,6 +236,7 @@ export function SideNav({ onLogout }) {
     else if (key === "grid") navigate("/dashboard/grid");
     else if (key === "dg") navigate("/dashboard/dg");
     else if (key === "alerts") navigate("/dashboard/alerts");
+    else if (key === "apartment") navigate("/dashboard/residence/apartment");
     closeSideNav();
   };
 

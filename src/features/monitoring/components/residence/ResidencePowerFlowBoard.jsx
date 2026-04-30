@@ -53,9 +53,10 @@ function FitViewOnResize({ containerRef }) {
   return null;
 }
 
-export function ResidencePowerFlowBoard() {
+export function ResidencePowerFlowBoard({ dataset }) {
   const { data } = useMonitoringData();
-  const powerFlow = data.residence?.powerFlow || data.powerFlow;
+  const ds = dataset ?? data.residence;
+  const powerFlow = ds?.powerFlow || data.powerFlow;
   const chartRef = useRef(null);
 
   const { nodes, edges } = useMemo(

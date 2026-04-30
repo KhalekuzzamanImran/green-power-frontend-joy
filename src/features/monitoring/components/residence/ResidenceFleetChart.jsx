@@ -65,9 +65,10 @@ function PeriodFooter({ entry }) {
   );
 }
 
-export function ResidenceFleetChart() {
+export function ResidenceFleetChart({ dataset }) {
   const { data } = useMonitoringData();
-  const fleet = data.residence?.fleet ?? data.fleet;
+  const ds = dataset ?? data.residence;
+  const fleet = ds?.fleet ?? data.fleet;
 
   return (
     <div className="monitoring-card relative flex h-full min-h-0 min-w-0 flex-col px-4 pt-4 pb-3">

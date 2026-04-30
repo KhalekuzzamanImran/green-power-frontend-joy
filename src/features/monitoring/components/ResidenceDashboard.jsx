@@ -10,30 +10,31 @@ import { ResidenceFleetChart } from "./residence/ResidenceFleetChart";
 
 import { useMonitoringData } from "../hooks/useMonitoringData";
 
-export function ResidenceDashboard() {
+export function ResidenceDashboard({ namespace = "residence" }) {
   const { data } = useMonitoringData();
-  const emissions = data.residence?.emissions ?? data.emissions;
+  const dataset = data[namespace] ?? data.residence;
+  const emissions = dataset?.emissions ?? data.emissions;
 
   return (
     <div className="residence-grid">
       <div className="mgrid-gen">
-        <ResidenceSiteCard />
+        <ResidenceSiteCard dataset={dataset} />
       </div>
       <div className="mgrid-savings">
-        <ResidenceKpiGrid />
+        <ResidenceKpiGrid dataset={dataset} />
       </div>
       <div className="mgrid-air">
-        <ResidenceAirQualityGrid />
+        <ResidenceAirQualityGrid dataset={dataset} />
       </div>
 
       <div className="mgrid-emis">
         <EmissionsKpiColumn items={emissions} />
       </div>
       <div className="mgrid-pflow">
-        <ResidencePowerFlowBoard />
+        <ResidencePowerFlowBoard dataset={dataset} />
       </div>
       <div className="mgrid-fleet">
-        <ResidenceFleetChart />
+        <ResidenceFleetChart dataset={dataset} />
       </div>
 
       <div className="mgrid-charts">

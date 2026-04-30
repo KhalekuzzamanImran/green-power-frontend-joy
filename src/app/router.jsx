@@ -13,6 +13,7 @@ import { SolarSourcePage } from "../pages/dashboard/SolarSourcePage";
 import { AlertsPage } from "../pages/dashboard/AlertsPage";
 import { SupportPage } from "../pages/dashboard/SupportPage";
 import { ResidenceDashboardPage } from "../pages/dashboard/ResidenceDashboardPage";
+import { ApartmentDashboardPage } from "../pages/dashboard/ApartmentDashboardPage";
 
 function PublicLayout() {
   return (
@@ -53,6 +54,7 @@ export function AppRouter() {
         <Route path="/dashboard/alerts" element={<AlertsPage />} />
         <Route path="/dashboard/support" element={<SupportPage />} />
         <Route path="/dashboard/residence" element={<ResidenceDashboardPage />} />
+        <Route path="/dashboard/residence/apartment" element={<ApartmentDashboardPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

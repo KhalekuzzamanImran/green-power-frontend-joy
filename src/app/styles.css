@@ -164,16 +164,17 @@
 
   .residence-grid {
     display: grid;
-    grid-template-columns: 253fr 877fr 335fr; /* match main dashboard column proportions */
-    /* 4 rows: row1 = air strip, row2 = remainder of site/kpis, row3 = emis/pflow, row4 = charts.
-       Site & KPIs span rows 1+2 (= 201fr — same as main).
-       Fleet spans rows 2+3 — extends up under air, much taller than main's fleet row. */
+    /* 4 cols. Sub-split of cols 1-2 lets the site card span wider (cols 1+2 = 477fr)
+       in row 1 while emissions still fits its 253fr (col 1 only) in row 3.
+       Likewise pflow (cols 2+3 = 877fr) and KPIs (col 3 = 653fr) keep main-dashboard widths. */
+    grid-template-columns: 253fr 224fr 653fr 335fr;
+    /* row1 = air strip, row2 = remainder of site/kpis, row3 = emis/pflow, row4 = charts. */
     grid-template-rows: 85fr 116fr 463fr 264fr;
     grid-template-areas:
-      "gen     savings  air"
-      "gen     savings  fleet"
-      "emis    pflow    fleet"
-      "charts  charts   charts";
+      "gen     gen      savings  air"
+      "gen     gen      savings  fleet"
+      "emis    pflow    pflow    fleet"
+      "charts  charts   charts   charts";
     gap: clamp(8px, 0.8vw, 20px);
     padding: clamp(8px, 0.8vw, 20px);
     min-height: 0;

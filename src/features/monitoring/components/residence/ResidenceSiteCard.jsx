@@ -47,9 +47,47 @@ function formatBdt(value) {
   return value.toLocaleString("en-IN");
 }
 
-export function ResidenceSiteCard() {
+function BillingBlock({ label, value }) {
+  return (
+    <div
+      className="flex min-w-0 flex-col items-center text-center"
+      style={{ gap: "clamp(2px, 2.5cqh, 6px)" }}
+    >
+      <div
+        className="flex shrink-0 items-center justify-center rounded-lg bg-[#00d085] text-white"
+        style={{
+          width: "clamp(20px, min(15cqh, 9cqw), 38px)",
+          height: "clamp(20px, min(15cqh, 9cqw), 38px)",
+        }}
+      >
+        <TrendingUp className="h-[55%] w-[55%]" aria-hidden />
+      </div>
+      <span
+        className="font-bold uppercase tracking-wider text-[#047857]"
+        style={{
+          fontSize: "clamp(7px, min(8cqh, 4cqw), 12px)",
+          lineHeight: 1.15,
+        }}
+      >
+        {label}
+      </span>
+      <span
+        className="font-display font-extrabold tabular-nums text-[#008e35] truncate w-full"
+        style={{
+          fontSize: "clamp(14px, min(20cqh, 11cqw), 32px)",
+          lineHeight: 1.1,
+        }}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
+export function ResidenceSiteCard({ dataset }) {
   const { data } = useMonitoringData();
-  const { site, billing } = data.residence;
+  const ds = dataset ?? data.residence;
+  const { site, billing } = ds;
 
   return (
     <div className="monitoring-card flex h-full min-h-0 min-w-0 overflow-hidden bg-white">
@@ -80,35 +118,27 @@ export function ResidenceSiteCard() {
       </div>
 
       {/* Right Billing Panel */}
-      <div className="flex w-[40%] flex-col justify-center gap-6 border-l border-[#e4ffee] bg-[#e6fff2] px-6 py-4">
+      <div
+        className="cq-card flex w-[40%] min-h-0 min-w-0 flex-col justify-center overflow-hidden border-l border-[#e4ffee] bg-[#e6fff2]"
+        style={{
+          padding: "clamp(6px, min(8cqh, 5cqw), 18px) clamp(6px, min(7cqw, 9cqh), 16px)",
+          gap: "clamp(6px, 5cqh, 18px)",
+        }}
+      >
         {/* Monthly Bill */}
-        <div className="flex flex-col items-center text-center">
-          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#00d085] text-white">
-            <TrendingUp size={16} />
-          </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#047857]">
-            Estd Bess Monthly Bill
-          </span>
-          <span className="mt-1 font-display text-[28px] font-extrabold tabular-nums text-[#008e35]">
-            &#2547; {formatBdt(billing.monthlyBill)}
-          </span>
-        </div>
-        
+        <BillingBlock
+          label="Estd Bess Monthly Bill"
+          value={`৳ ${formatBdt(billing.monthlyBill)}`}
+        />
+
         {/* Divider */}
         <div className="h-px w-full bg-[#00d085] opacity-20" />
 
         {/* Solar Savings */}
-        <div className="flex flex-col items-center text-center">
-          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#00d085] text-white">
-            <TrendingUp size={16} />
-          </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#047857]">
-            Solar Savings
-          </span>
-          <span className="mt-1 font-display text-[28px] font-extrabold tabular-nums text-[#008e35]">
-            &#2547; {formatBdt(billing.solarSavings)}
-          </span>
-        </div>
+        <BillingBlock
+          label="Solar Savings"
+          value={`৳ ${formatBdt(billing.solarSavings)}`}
+        />
       </div>
     </div>
   );
