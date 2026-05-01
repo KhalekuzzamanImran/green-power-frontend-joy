@@ -15,8 +15,9 @@ export function EldcNode({ data }) {
         src="/assets/monitoring/powerflow/eldc.svg"
         alt="ELDC"
         style={{
-          width: "clamp(80px, 16cqw, 140px)",
-          height: "clamp(100px, 20cqw, 170px)",
+          width: "clamp(100px, 250px, 1000px)",
+          // height: "clamp(100px, 20cqw, 170px)",
+          height: "clamp(100px, 350px, 1000px)",
           objectFit: "contain",
         }}
         draggable={false}

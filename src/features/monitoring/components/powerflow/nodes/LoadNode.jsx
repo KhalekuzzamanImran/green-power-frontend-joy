@@ -20,7 +20,7 @@ export function LoadNode({ data }) {
         type="target"
         position={Position.Left}
         id="target-left"
-        style={{ opacity: 0, pointerEvents: "none" }}
+        style={{ opacity: 0, pointerEvents: "none", marginRight: "-120px" }}
       />
 
       {/* Total Load label + value — top right */}
@@ -28,7 +28,6 @@ export function LoadNode({ data }) {
         style={{
           alignSelf: "flex-end",
           textAlign: "right",
-          marginBottom: "clamp(2px, 0.3vw, 6px)",
         }}
       >
         <div
@@ -60,8 +59,8 @@ export function LoadNode({ data }) {
         src="/assets/monitoring/powerflow/load.svg"
         alt="Load"
         style={{
-          width: "clamp(56px, 12cqw, 120px)",
-          height: "clamp(56px, 12cqw, 120px)",
+          width: "clamp(56px, 220px, 1000px)",
+          height: "clamp(56px, 150px, 1000px)",
           objectFit: "contain",
         }}
         draggable={false}
@@ -75,7 +74,6 @@ export function LoadNode({ data }) {
           fontWeight: 700,
           fontFamily: "'Bricolage Grotesque', 'Segoe UI', sans-serif",
           color: "#059669",
-          marginTop: "clamp(2px, 0.3vw, 6px)",
         }}
       >
         Loads

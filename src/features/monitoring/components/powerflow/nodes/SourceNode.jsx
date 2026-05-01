@@ -27,8 +27,8 @@ export function SourceNode({ data }) {
         src={href}
         alt={label}
         style={{
-          width: "clamp(48px, 10cqw, 100px)",
-          height: "clamp(48px, 10cqw, 100px)",
+          width: "clamp(48px, 140px, 1000px)",
+          height: "clamp(48px, 100px, 1000px)",
           objectFit: "contain",
         }}
         draggable={false}
