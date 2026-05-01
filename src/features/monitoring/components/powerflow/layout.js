@@ -11,22 +11,22 @@
 // - ELDC is centered horizontally between the two columns.
 
 // ── Column X anchors ──────────────────────────────────────────────────────
-const SOURCE_X = -100;
-const ELDC_X = 400;
-const LOAD_X = 900;
+const SOURCE_X = -700;
+const ELDC_X = 200;
+const LOAD_X = 1000;
 
 // ── Source Y positions (top-left of each node) ────────────────────────────
-const PV_Y = 10;
-const BS_Y = 120;
+const PV_Y = -50;
+const BS_Y = 100;
 const GR_Y = 230;
-const GN_Y = 340;
+const GN_Y = 360;
 
 // ── Load Y positions ─────────────────────────────────────────────────────
-const LT_Y = 5;
+const LT_Y = -55;
 const LB_Y = 260;
 
 // ── ELDC Y ───────────────────────────────────────────────────────────────
-const ELDC_Y = 50;
+const ELDC_Y = 0;
 
 // Node position map — keyed by node ID, used by telemetryUtils to build
 // React Flow node objects.
