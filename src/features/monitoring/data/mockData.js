@@ -78,6 +78,37 @@ const dayLoad = Array.from({ length: 48 }, (_, i) => {
   return entry;
 });
 
+export const mockInverterData = {
+  kpis: [
+    { id: "total-nrg-gen", label: "TOTAL NRG GEN (TODAY)", value: "7,388 kWh", subLabel: "Total Solar Production", color: "purple" },
+    { id: "total-grid-cons", label: "TOTAL GRID CONS", value: "3,504 kWh", subLabel: "Grid Usage", color: "blue" },
+    { id: "total-bess-activity", label: "TOTAL BESS ACTIVITY", value: "1,692 kWh", subLabel: "+1,200 kWh | -1,692 kWh", color: "blue-purple" },
+    { id: "total-savings", label: "TOTAL SAVINGS", value: "৳ 12,450", subLabel: "Today's Savings", color: "green" },
+    { id: "efficiency-ratio", label: "EFFICIENCY RATIO", value: "82% Efficient", subLabel: "Load / Production", color: "blue" },
+    { id: "total-load-cons", label: "TOTAL LOAD CONS", value: "2,426 kW", subLabel: "Total Load", color: "blue-purple" },
+    { id: "inverter-status", label: "INVERTER STATUS", value: "18 / 20 Online", subLabel: "Neutral / Critical", color: "green" }
+  ],
+  inverters: Array.from({ length: 14 }, (_, i) => ({
+    id: `Inverter ${String(i + 1).padStart(2, "0")}`,
+    status: [2, 6, 10].includes(i) ? "Warning" : "Active",
+    solar: { value: "1,847 kWh", label: "Solar Generation" },
+    grid: { value: "876 kWh", label: "Grid Usage" },
+    battery: { value: "423 kWh", label: "Battery Activity" },
+    gridExport: { value: "423 kWh", label: "Grid Export" }
+  }))
+};
+
+// Manually tweak some inverter rows to match screenshot
+mockInverterData.inverters[4].solar.value = "1,200 kWh";
+mockInverterData.inverters[4].grid.value = "650 kWh";
+mockInverterData.inverters[4].battery.value = "550 kWh";
+mockInverterData.inverters[4].gridExport.value = "200 kWh";
+
+mockInverterData.inverters[5].solar.value = "2,100 kWh";
+mockInverterData.inverters[5].grid.value = "1,000 kWh";
+mockInverterData.inverters[5].battery.value = "800 kWh";
+mockInverterData.inverters[5].gridExport.value = "600 kWh";
+
 export const mockMonitoring = {
   site: {
     name: "Industrial Complex, Sector 62",
@@ -318,6 +349,12 @@ export const mockMonitoring = {
         children: [
           { key: "apartment", label: "Apartment", icon: "residence" },
         ],
+      },
+      {
+        key: "inverter",
+        label: "All Inverter",
+        icon: "inverter",
+        expandable: false,
       },
     ],
     secondary: [

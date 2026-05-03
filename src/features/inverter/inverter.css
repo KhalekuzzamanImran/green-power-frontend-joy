@@ -1,0 +1,272 @@
+/* ── Inverter Dashboard ────────────────────────────────────────────── */
+
+.inverter-dashboard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── KPI Row ────────────────────────────────────────────── */
+
+.inverter-kpi-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px; /* Space for scrollbar */
+}
+
+/* Hide scrollbar for cleaner look if desired, or keep it subtle */
+.inverter-kpi-row::-webkit-scrollbar {
+  height: 6px;
+}
+.inverter-kpi-row::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
+.inverter-kpi-card {
+  flex: 1;
+  min-width: 160px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--color-gp-slate-200);
+  box-shadow: 0 1px 3px rgba(17, 24, 40, 0.04);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.inverter-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.border-purple::before {
+  background: linear-gradient(90deg, #6c2bd9 0%, #3b82f6 100%);
+}
+
+.border-blue::before {
+  background: linear-gradient(90deg, #3b82f6 0%, #6c2bd9 100%);
+}
+
+.border-blue-purple::before {
+  background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+.border-green::before {
+  background: linear-gradient(90deg, #0c9b48 0%, #34d399 100%);
+}
+
+.inverter-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-gp-slate-700);
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.inverter-kpi-value {
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.text-purple { color: #6c2bd9; }
+.text-blue { color: #3b82f6; }
+.text-green { color: #0c9b48; }
+
+.inverter-kpi-sublabel {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-gp-slate-500);
+}
+
+/* Savings card has a light green background */
+.inverter-kpi-card.bg-green-tint {
+  background: linear-gradient(180deg, #e4f7ea 0%, white 100%);
+}
+
+/* ── Table Layout ────────────────────────────────────────────── */
+
+.inverter-table-container {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--color-gp-slate-200);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(17, 24, 40, 0.04);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.inverter-table-wrapper {
+  overflow-x: auto;
+  flex: 1;
+}
+
+.inverter-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 900px; /* Force scroll on small screens */
+}
+
+.inverter-table th {
+  padding: 14px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-gp-slate-600);
+  background: #f4f7fb;
+  border-bottom: 1px solid var(--color-gp-slate-200);
+  letter-spacing: 0.05em;
+}
+
+.inverter-table td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-gp-slate-100);
+  vertical-align: middle;
+}
+
+.inverter-table tr:last-child td {
+  border-bottom: none;
+}
+
+.inverter-table tr:hover {
+  background: #fafcff;
+}
+
+.inv-id {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-gp-blue-600);
+}
+
+.inv-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  min-width: 60px;
+}
+
+.inv-badge-active { background: var(--color-gp-emerald-500); }
+.inv-badge-warning { background: var(--color-gp-amber-500); }
+
+.inv-val {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.inv-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-gp-slate-500);
+}
+
+.inv-val.purple { color: #6c2bd9; }
+.inv-val.green { color: #0c9b48; }
+.inv-val.slate { color: var(--color-gp-slate-900); }
+
+.inv-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--color-gp-blue-600);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.inv-action-btn:hover {
+  background: var(--color-gp-blue-700);
+}
+
+/* ── Pagination Footer ────────────────────────────────────────────── */
+.inverter-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid var(--color-gp-slate-200);
+  background: #101828;
+  color: white;
+}
+
+.inv-page-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.inv-page-select {
+  background: white;
+  color: var(--color-gp-slate-900);
+  border: 1px solid var(--color-gp-slate-200);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inv-page-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.inv-page-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-gp-slate-400);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.inv-page-btn:hover:not(:disabled) {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.inv-page-btn.active {
+  background: var(--color-gp-blue-600);
+  color: white;
+}
+
+.inv-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

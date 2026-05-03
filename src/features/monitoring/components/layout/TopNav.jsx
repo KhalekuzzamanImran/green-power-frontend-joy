@@ -25,6 +25,8 @@ export function TopNav() {
   if (location.pathname === "/dashboard/alerts") label = "All Alert";
   if (location.pathname === "/dashboard/support") label = "Support";
   if (location.pathname === "/dashboard/residence") label = "Residence";
+  if (location.pathname === "/dashboard/inverter") label = "All Inverter";
+  if (location.pathname === "/dashboard/inverter/detail") label = "Inverter Detail";
   if (location.pathname === "/dashboard/residence/apartment") label = "Apartment";
 
   return (

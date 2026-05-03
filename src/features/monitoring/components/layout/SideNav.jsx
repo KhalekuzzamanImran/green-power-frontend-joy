@@ -185,6 +185,7 @@ export function SideNav({ onLogout }) {
     if (path === "/dashboard/support") return "support";
     if (path === "/dashboard/residence/apartment") return "apartment";
     if (path === "/dashboard/residence") return "residence";
+    if (path === "/dashboard/inverter") return "inverter";
     if (path === "/dashboard") return "grid-tied-home";
     return sideNav.activeKey; // fallback
   }, [location.pathname, sideNav.activeKey]);
@@ -217,6 +218,7 @@ export function SideNav({ onLogout }) {
       else if (item.key === "alerts") navigate("/dashboard/alerts");
       else if (item.key === "support") navigate("/dashboard/support");
       else if (item.key === "residence") navigate("/dashboard/residence");
+      else if (item.key === "inverter") navigate("/dashboard/inverter");
       closeSideNav();
       return;
     }
