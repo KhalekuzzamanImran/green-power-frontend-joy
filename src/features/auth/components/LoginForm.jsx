@@ -3,44 +3,35 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { ADMIN_BASE_URL } from "../../../shared/lib/config";
 import { BrandMark } from "../../../shared/ui/BrandMark";
-import { useAuth } from "../context/AuthContext";
+import { useLoginMutation } from "../hooks/useLoginMutation";
 
 export function LoginForm() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const loginMutation = useLoginMutation();
 
   const [formState, setFormState] = useState({
     email: "",
     password: "",
     remember: false,
   });
-  const [errorMessage, setErrorMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const infoMessage = location.state?.message || "";
 
+  const errorMessage = loginMutation.error?.message || "";
+
   async function handleSubmit(event) {
     event.preventDefault();
-    setErrorMessage("");
-    setIsSubmitting(true);
+    loginMutation.reset();
 
     try {
-      const result = await login({
+      await loginMutation.mutateAsync({
         email: formState.email,
         password: formState.password,
       });
-
-      if (!result.ok) {
-        setErrorMessage(result.message);
-        return;
-      }
-
       navigate("/dashboard", { replace: true });
-    } catch (error) {
-      setErrorMessage(error.message || "Unable to sign in right now.");
-    } finally {
-      setIsSubmitting(false);
+    } catch {
+      // Error is captured by the mutation — displayed via loginMutation.error
     }
   }
 
@@ -157,10 +148,10 @@ export function LoginForm() {
         <button
           className="mt-1 flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#078b39] text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#067532] hover:shadow-[0_12px_26px_rgba(6,118,55,0.24)] disabled:cursor-wait disabled:opacity-75"
           type="submit"
-          disabled={isSubmitting}
+          disabled={loginMutation.isPending}
         >
-          <span>{isSubmitting ? "Signing in..." : "Sign in"}</span>
-          {!isSubmitting ? (
+          <span>{loginMutation.isPending ? "Signing in..." : "Sign in"}</span>
+          {!loginMutation.isPending ? (
             <svg
               viewBox="0 0 24 24"
               fill="none"

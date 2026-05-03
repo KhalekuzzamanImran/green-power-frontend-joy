@@ -1,68 +1,38 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { apiRequest } from "../../../shared/lib/api";
 import { BrandMark } from "../../../shared/ui/BrandMark";
+import { useValidateResetToken } from "../hooks/useValidateResetToken";
+import { useResetPasswordMutation } from "../hooks/useResetPasswordMutation";
 
 export function ResetPasswordForm() {
   const navigate = useNavigate();
   const { uid = "", token = "" } = useParams();
-  const [isChecking, setIsChecking] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isTokenValid, setIsTokenValid] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+
+  const tokenQuery = useValidateResetToken(uid, token);
+  const resetMutation = useResetPasswordMutation();
+
   const [showPassword, setShowPassword] = useState(false);
   const [formState, setFormState] = useState({
     newPassword: "",
     confirmPassword: "",
   });
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function validateToken() {
-      try {
-        await apiRequest("/api/v1/auth/reset-password/validate/", {
-          method: "POST",
-          body: JSON.stringify({ uid, token }),
-        });
-        if (!cancelled) {
-          setIsTokenValid(true);
-        }
-      } catch (error) {
-        if (!cancelled) {
-          setErrorMessage(
-            error.message || "Password reset link is invalid or expired.",
-          );
-        }
-      } finally {
-        if (!cancelled) {
-          setIsChecking(false);
-        }
-      }
-    }
-
-    validateToken();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [token, uid]);
+  const isChecking = tokenQuery.isLoading;
+  const isTokenValid = tokenQuery.isSuccess;
+  const tokenError =
+    tokenQuery.error?.message || "Password reset link is invalid or expired.";
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setErrorMessage("");
-    setIsSubmitting(true);
+    resetMutation.reset();
 
     try {
-      await apiRequest("/api/v1/auth/reset-password/confirm/", {
-        method: "POST",
-        body: JSON.stringify({
-          uid,
-          token,
-          new_password: formState.newPassword,
-          confirm_password: formState.confirmPassword,
-        }),
+      await resetMutation.mutateAsync({
+        uid,
+        token,
+        new_password: formState.newPassword,
+        confirm_password: formState.confirmPassword,
       });
       navigate("/", {
         replace: true,
@@ -70,10 +40,8 @@ export function ResetPasswordForm() {
           message: "Password reset completed. You can now sign in with your new password.",
         },
       });
-    } catch (error) {
-      setErrorMessage(error.message || "Unable to reset your password.");
-    } finally {
-      setIsSubmitting(false);
+    } catch {
+      // Error is captured by the mutation — displayed via resetMutation.error
     }
   }
 
@@ -99,7 +67,7 @@ export function ResetPasswordForm() {
       {!isChecking && !isTokenValid ? (
         <>
           <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-            {errorMessage || "Password reset link is invalid or expired."}
+            {tokenError}
           </div>
           <p className="mt-6 text-center text-[12px] text-slate-500">
             Need a new link?{" "}
@@ -173,18 +141,18 @@ export function ResetPasswordForm() {
               />
             </label>
 
-            {errorMessage ? (
+            {resetMutation.error ? (
               <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-                {errorMessage}
+                {resetMutation.error.message || "Unable to reset your password."}
               </div>
             ) : null}
 
             <button
               className="mt-1 flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#078b39] text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#067532] hover:shadow-[0_12px_26px_rgba(6,118,55,0.24)] disabled:cursor-wait disabled:opacity-75"
               type="submit"
-              disabled={isSubmitting}
+              disabled={resetMutation.isPending}
             >
-              {isSubmitting ? "Resetting..." : "Reset password"}
+              {resetMutation.isPending ? "Resetting..." : "Reset password"}
             </button>
           </form>
 

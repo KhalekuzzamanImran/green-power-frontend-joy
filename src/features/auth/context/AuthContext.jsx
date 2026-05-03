@@ -16,14 +16,6 @@ import {
 
 const AuthContext = createContext(null);
 
-function createSessionPayload({ access, refresh, user, portalContext }) {
-  return {
-    tokens: { access, refresh },
-    user,
-    portalContext: portalContext || null,
-  };
-}
-
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(() => loadStoredSession());
   const [isBootstrapping, setIsBootstrapping] = useState(true);
@@ -93,77 +85,7 @@ export function AuthProvider({ children }) {
     [refreshAccessToken, session],
   );
 
-  const loadPortalContext = useCallback(async () => {
-    const portalContext = await authenticatedRequest("/api/v1/client/portal-context/");
-    const nextSession = {
-      ...session,
-      portalContext,
-    };
-    persistSession(nextSession);
-    return portalContext;
-  }, [authenticatedRequest, persistSession, session]);
-
-  const login = useCallback(
-    async ({ email, password }) => {
-      const result = await apiRequest("/api/v1/auth/login/", {
-        method: "POST",
-        body: JSON.stringify({ email, password }),
-      });
-
-      if (result.user.role !== "CLIENT") {
-        clearSession();
-        return {
-          ok: false,
-          reason: "admin_only",
-          message:
-            "This portal is only for client users. Admin and O&M users must use the Django admin panel.",
-        };
-      }
-
-      const baseSession = createSessionPayload({
-        access: result.access,
-        refresh: result.refresh,
-        user: result.user,
-      });
-      persistSession(baseSession);
-
-      try {
-        const portalContext = await apiRequest("/api/v1/client/portal-context/", {
-          headers: {
-            Authorization: `Bearer ${result.access}`,
-          },
-        });
-        persistSession({
-          ...baseSession,
-          portalContext,
-        });
-        return { ok: true, portalContext };
-      } catch (error) {
-        clearSession();
-        throw error;
-      }
-    },
-    [clearSession, persistSession],
-  );
-
-  const logout = useCallback(async () => {
-    try {
-      if (session?.tokens?.access && session?.tokens?.refresh) {
-        await apiRequest("/api/v1/auth/logout/", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${session.tokens.access}`,
-          },
-          body: JSON.stringify({ refresh: session.tokens.refresh }),
-        });
-      }
-    } catch {
-      // Clear local state even if the backend token is already expired.
-    } finally {
-      clearSession();
-    }
-  }, [clearSession, session]);
-
+  // Bootstrap: validate the stored session on mount
   useEffect(() => {
     let cancelled = false;
 
@@ -176,7 +98,12 @@ export function AuthProvider({ children }) {
       try {
         await authenticatedRequest("/api/v1/auth/me/");
         if (!session.portalContext) {
-          await loadPortalContext();
+          const portalContext = await authenticatedRequest(
+            "/api/v1/client/portal-context/",
+          );
+          if (!cancelled) {
+            persistSession({ ...session, portalContext });
+          }
         }
       } catch {
         if (!cancelled) {
@@ -194,14 +121,8 @@ export function AuthProvider({ children }) {
     return () => {
       cancelled = true;
     };
-  }, [
-    authenticatedRequest,
-    clearSession,
-    loadPortalContext,
-    session?.portalContext,
-    session?.tokens?.access,
-    session?.user?.role,
-  ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -210,17 +131,19 @@ export function AuthProvider({ children }) {
       portalContext: session?.portalContext || null,
       isAuthenticated: Boolean(session?.tokens?.access && session?.user),
       isBootstrapping,
-      login,
-      logout,
-      loadPortalContext,
+
+      // Session management — used by auth mutation hooks
+      persistSession,
+      clearSession,
+
+      // Authenticated fetch — used by dashboard data hooks (until migrated)
       authenticatedRequest,
     }),
     [
       authenticatedRequest,
+      clearSession,
       isBootstrapping,
-      loadPortalContext,
-      login,
-      logout,
+      persistSession,
       session,
     ],
   );

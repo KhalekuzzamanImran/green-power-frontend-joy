@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, LogOut } from "lucide-react";
 
 import { useAuth } from "../../../auth/context/AuthContext";
+import { useLogoutMutation } from "../../../auth/hooks/useLogoutMutation";
 
 function getInitials(user) {
   const source = user?.full_name || user?.email || "GP";
@@ -14,7 +15,8 @@ function getInitials(user) {
 }
 
 export function UserMenu() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
+  const logoutMutation = useLogoutMutation();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -71,7 +73,7 @@ export function UserMenu() {
             role="menuitem"
             onClick={() => {
               setOpen(false);
-              logout();
+              logoutMutation.mutate();
             }}
             className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-[13px] font-medium text-gp-slate-700 transition hover:bg-gp-slate-50"
           >

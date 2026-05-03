@@ -2,32 +2,20 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { BrandMark } from "../../../shared/ui/BrandMark";
-import { apiRequest } from "../../../shared/lib/api";
+import { useForgotPasswordMutation } from "../hooks/useForgotPasswordMutation";
 
 export function ForgotPasswordForm() {
   const [email, setEmail] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
+  const mutation = useForgotPasswordMutation();
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setErrorMessage("");
-    setSuccessMessage("");
-    setIsSubmitting(true);
-
-    try {
-      const response = await apiRequest("/api/v1/auth/forgot-password/", {
-        method: "POST",
-        body: JSON.stringify({ email }),
-      });
-      setSuccessMessage(response.detail);
-    } catch (error) {
-      setErrorMessage(error.message || "Unable to process your request.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    mutation.reset();
+    mutation.mutate({ email });
   }
+
+  const successMessage = mutation.data?.detail || "";
+  const errorMessage = mutation.error?.message || "";
 
   return (
     <section className="w-full max-w-[25.9rem] rounded-[18px] border border-white/70 bg-white/96 px-6 py-6 shadow-[0_22px_70px_rgba(17,28,45,0.1)] backdrop-blur-sm sm:px-7 sm:py-7">
@@ -73,9 +61,9 @@ export function ForgotPasswordForm() {
         <button
           className="mt-1 flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#078b39] text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#067532] hover:shadow-[0_12px_26px_rgba(6,118,55,0.24)] disabled:cursor-wait disabled:opacity-75"
           type="submit"
-          disabled={isSubmitting}
+          disabled={mutation.isPending}
         >
-          {isSubmitting ? "Sending..." : "Send reset link"}
+          {mutation.isPending ? "Sending..." : "Send reset link"}
         </button>
       </form>
 
