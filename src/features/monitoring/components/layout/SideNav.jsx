@@ -223,7 +223,14 @@ export function SideNav({ onLogout }) {
       return;
     }
     // Expandable parent: also navigate when the parent has its own page
-    if (item.key === "residence") navigate("/dashboard/residence");
+    if (item.key === "residence") {
+      navigate("/dashboard/residence");
+      closeSideNav();
+    } else if (item.key === "grid-tied-home") {
+      navigate("/dashboard");
+      closeSideNav();
+    }
+
     setExpandedSet((prev) => {
       const next = new Set(prev);
       if (next.has(item.key)) next.delete(item.key);

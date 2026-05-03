@@ -212,7 +212,8 @@
     background:
       linear-gradient(90deg, #101828 0%, #1e2939 50%, #101828 100%);
     border-bottom: 1px solid rgba(0, 201, 80, 0.3);
-    overflow: hidden;
+    overflow: visible;
+    z-index: 100;
   }
 
   .monitoring-footer {
