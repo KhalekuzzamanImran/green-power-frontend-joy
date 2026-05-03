@@ -3,37 +3,37 @@ import { ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
 import { solarPowerFlow } from "../data/solarMockData";
-import { SourceNode } from "../../monitoring/components/powerflow/nodes/SourceNode";
-import { EldcNode } from "../../monitoring/components/powerflow/nodes/EldcNode";
-import { LoadNode } from "../../monitoring/components/powerflow/nodes/LoadNode";
-import { AnimatedFlowEdge } from "../../monitoring/components/powerflow/edges/AnimatedFlowEdge";
+import { SolarSourceNode } from "./powerflow/nodes/SolarSourceNode";
+import { SolarEldcNode } from "./powerflow/nodes/SolarEldcNode";
+import { SolarLoadNode } from "./powerflow/nodes/SolarLoadNode";
+import { AnimatedFlowEdge } from "./powerflow/edges/AnimatedFlowEdge";
 
 /* ── LAYOUT & UTILS ────────────────────────────────────────── */
 
 const NODE_POSITIONS = {
-  pv: { x: -50, y: 150 },
-  eldc: { x: 350, y: 150 },
-  load: { x: 750, y: 150 },
+  pv: { x: -500, y: 150 },
+  eldc: { x: 0, y: 90 },
+  load: { x: 500, y: 120 },
 };
 
 const EDGE_DEFS = [
-  { 
-    id: "pv-eldc", 
-    source: "pv", 
-    target: "eldc", 
-    sourceHandle: "source-right", 
-    targetHandle: "target-pv", 
-    colorKey: "pv", 
-    sourceKey: "pv" 
+  {
+    id: "pv-eldc",
+    source: "pv",
+    target: "eldc",
+    sourceHandle: "source-right",
+    targetHandle: "target-pv",
+    colorKey: "pv",
+    sourceKey: "pv"
   },
-  { 
-    id: "eldc-load", 
-    source: "eldc", 
-    target: "load", 
-    sourceHandle: "source-top", 
-    targetHandle: "target-left", 
-    colorKey: "loadTop", 
-    sourceKey: null 
+  {
+    id: "eldc-load",
+    source: "eldc",
+    target: "load",
+    sourceHandle: "source-top",
+    targetHandle: "target-left",
+    colorKey: "loadTop",
+    sourceKey: null
   },
 ];
 
@@ -96,9 +96,9 @@ function buildSolarFlowGraph(flowData) {
 /* ── COMPONENT ─────────────────────────────────────────────── */
 
 const nodeTypes = {
-  source: SourceNode,
-  eldc: EldcNode,
-  load: LoadNode,
+  source: SolarSourceNode,
+  eldc: SolarEldcNode,
+  load: SolarLoadNode,
 };
 
 const edgeTypes = {
@@ -151,7 +151,7 @@ export function SolarPowerFlowBoard() {
           <h3>Power Flow Diagram</h3>
           <p>Real-time data flow</p>
         </div>
-        
+
         <div className="solar-status-pills">
           {solarPowerFlow.status.map((pill) => (
             <div
