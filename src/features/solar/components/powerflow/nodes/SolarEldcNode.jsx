@@ -16,8 +16,8 @@ export function SolarEldcNode({ data }) {
         src={eldcIcon}
         alt="ELDC"
         style={{
-          width: "clamp(100px, 250px, 1000px)",
-          height: "clamp(100px, 250px, 1000px)",
+          width: "clamp(10px, 250px, 1000px)",
+          height: "clamp(10px, 250px, 1000px)",
           objectFit: "contain",
         }}
         draggable={false}
