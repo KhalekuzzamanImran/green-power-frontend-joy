@@ -3,102 +3,16 @@ import { ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
 import { dgPowerFlow } from "../data/dgMockData";
-import { SourceNode } from "../../monitoring/components/powerflow/nodes/SourceNode";
-import { EldcNode } from "../../monitoring/components/powerflow/nodes/EldcNode";
-import { LoadNode } from "../../monitoring/components/powerflow/nodes/LoadNode";
-import { AnimatedFlowEdge } from "../../monitoring/components/powerflow/edges/AnimatedFlowEdge";
-
-/* ── LAYOUT & UTILS ────────────────────────────────────────── */
-
-const NODE_POSITIONS = {
-  generator: { x: -50, y: 150 },
-  eldc: { x: 350, y: 150 },
-  load: { x: 750, y: 150 },
-};
-
-const EDGE_DEFS = [
-  { 
-    id: "generator-eldc", 
-    source: "generator", 
-    target: "eldc", 
-    sourceHandle: "source-right", 
-    targetHandle: "target-gen", // ensure ELDC node handles this correctly
-    colorKey: "generator", 
-    sourceKey: "generator" 
-  },
-  { 
-    id: "eldc-load", 
-    source: "eldc", 
-    target: "load", 
-    sourceHandle: "source-top", 
-    targetHandle: "target-left", 
-    colorKey: "loadTop", 
-    sourceKey: null 
-  },
-];
-
-function buildDgFlowGraph(flowData) {
-  const { generator = {}, eldc = {}, loads = {} } = flowData || {};
-
-  const nodes = [
-    {
-      id: "generator",
-      type: "source",
-      position: NODE_POSITIONS.generator,
-      data: {
-        nodeKey: "generator",
-        label: generator.label || "Generator",
-        kw: generator.kw ?? 0,
-        status: "online",
-        direction: "forward",
-      },
-    },
-    {
-      id: "eldc",
-      type: "eldc",
-      position: NODE_POSITIONS.eldc,
-      data: {
-        status: "online",
-      },
-    },
-    {
-      id: "load",
-      type: "load",
-      position: NODE_POSITIONS.load,
-      data: {
-        kw: loads.kw ?? 0,
-        status: "online",
-      },
-    },
-  ];
-
-  const edges = EDGE_DEFS.map((def) => {
-    const sourceKw = def.sourceKey === "generator" ? (generator.kw ?? 0) : (loads.kw ?? 0);
-    return {
-      id: def.id,
-      source: def.source,
-      target: def.target,
-      sourceHandle: def.sourceHandle,
-      targetHandle: def.targetHandle,
-      type: "animatedFlow",
-      data: {
-        colorKey: def.colorKey,
-        status: "online",
-        kw: sourceKw,
-        direction: "forward",
-      },
-    };
-  });
-
-  return { nodes, edges };
-}
-
-/* ── COMPONENT ─────────────────────────────────────────────── */
+import { buildDgFlowGraph } from "./DgPowerFlowUtils";
+import { DgSourceNode } from "./powerflow/nodes/DgSourceNode";
+import { DgEldcNode } from "./powerflow/nodes/DgEldcNode";
+import { DgLoadNode } from "./powerflow/nodes/DgLoadNode";
+import { AnimatedFlowEdge } from "./powerflow/edges/AnimatedFlowEdge";
 
 const nodeTypes = {
-  source: SourceNode,
-  eldc: EldcNode,
-  load: LoadNode,
+  source: DgSourceNode,
+  eldc: DgEldcNode,
+  load: DgLoadNode,
 };
 
 const edgeTypes = {
