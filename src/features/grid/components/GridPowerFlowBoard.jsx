@@ -3,102 +3,16 @@ import { ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
 import { gridPowerFlow } from "../data/gridMockData";
-import { SourceNode } from "../../monitoring/components/powerflow/nodes/SourceNode";
-import { EldcNode } from "../../monitoring/components/powerflow/nodes/EldcNode";
-import { LoadNode } from "../../monitoring/components/powerflow/nodes/LoadNode";
-import { AnimatedFlowEdge } from "../../monitoring/components/powerflow/edges/AnimatedFlowEdge";
-
-/* ── LAYOUT & UTILS ────────────────────────────────────────── */
-
-const NODE_POSITIONS = {
-  grid: { x: -50, y: 150 },
-  eldc: { x: 350, y: 150 },
-  load: { x: 750, y: 150 },
-};
-
-const EDGE_DEFS = [
-  { 
-    id: "grid-eldc", 
-    source: "grid", 
-    target: "eldc", 
-    sourceHandle: "source-right", 
-    targetHandle: "target-grid", 
-    colorKey: "grid", 
-    sourceKey: "grid" 
-  },
-  { 
-    id: "eldc-load", 
-    source: "eldc", 
-    target: "load", 
-    sourceHandle: "source-top", 
-    targetHandle: "target-left", 
-    colorKey: "loadTop", 
-    sourceKey: null 
-  },
-];
-
-function buildGridFlowGraph(flowData) {
-  const { grid = {}, eldc = {}, loads = {} } = flowData || {};
-
-  const nodes = [
-    {
-      id: "grid",
-      type: "source",
-      position: NODE_POSITIONS.grid,
-      data: {
-        nodeKey: "grid",
-        label: grid.label || "Grid",
-        kw: grid.kw ?? 0,
-        status: "online",
-        direction: "forward",
-      },
-    },
-    {
-      id: "eldc",
-      type: "eldc",
-      position: NODE_POSITIONS.eldc,
-      data: {
-        status: "online",
-      },
-    },
-    {
-      id: "load",
-      type: "load",
-      position: NODE_POSITIONS.load,
-      data: {
-        kw: loads.kw ?? 0,
-        status: "online",
-      },
-    },
-  ];
-
-  const edges = EDGE_DEFS.map((def) => {
-    const sourceKw = def.sourceKey === "grid" ? (grid.kw ?? 0) : (loads.kw ?? 0);
-    return {
-      id: def.id,
-      source: def.source,
-      target: def.target,
-      sourceHandle: def.sourceHandle,
-      targetHandle: def.targetHandle,
-      type: "animatedFlow",
-      data: {
-        colorKey: def.colorKey,
-        status: "online",
-        kw: sourceKw,
-        direction: "forward",
-      },
-    };
-  });
-
-  return { nodes, edges };
-}
-
-/* ── COMPONENT ─────────────────────────────────────────────── */
+import { buildGridFlowGraph } from "./GridPowerFlowUtils";
+import { GridSourceNode } from "./powerflow/nodes/GridSourceNode";
+import { GridEldcNode } from "./powerflow/nodes/GridEldcNode";
+import { GridLoadNode } from "./powerflow/nodes/GridLoadNode";
+import { AnimatedFlowEdge } from "./powerflow/edges/AnimatedFlowEdge";
 
 const nodeTypes = {
-  source: SourceNode,
-  eldc: EldcNode,
-  load: LoadNode,
+  source: GridSourceNode,
+  eldc: GridEldcNode,
+  load: GridLoadNode,
 };
 
 const edgeTypes = {
