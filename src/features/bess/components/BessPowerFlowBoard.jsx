@@ -4,15 +4,15 @@ import "@xyflow/react/dist/style.css";
 
 import { bessPowerFlow } from "../data/bessMockData";
 import { buildBessFlowGraph } from "./BessPowerFlowUtils";
-import { SourceNode } from "../../monitoring/components/powerflow/nodes/SourceNode";
-import { EldcNode } from "../../monitoring/components/powerflow/nodes/EldcNode";
-import { LoadNode } from "../../monitoring/components/powerflow/nodes/LoadNode";
-import { AnimatedFlowEdge } from "../../monitoring/components/powerflow/edges/AnimatedFlowEdge";
+import { BessSourceNode } from "./powerflow/nodes/BessSourceNode";
+import { BessEldcNode } from "./powerflow/nodes/BessEldcNode";
+import { BessLoadNode } from "./powerflow/nodes/BessLoadNode";
+import { AnimatedFlowEdge } from "./powerflow/edges/AnimatedFlowEdge";
 
 const nodeTypes = {
-  source: SourceNode,
-  eldc: EldcNode,
-  load: LoadNode,
+  source: BessSourceNode,
+  eldc: BessEldcNode,
+  load: BessLoadNode,
 };
 
 const edgeTypes = {

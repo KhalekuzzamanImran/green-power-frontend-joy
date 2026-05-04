@@ -1,4 +1,4 @@
-import { NODE_POSITIONS, NODE_TYPES_MAP, EDGE_DEFS } from "./BessPowerFlowLayout";
+import { NODE_POSITIONS, NODE_TYPES_MAP, EDGE_DEFS } from "./powerflow/layout";
 
 export function buildBessFlowGraph(bessPowerFlow) {
   const { bess = {}, eldc = {}, loads = {} } = bessPowerFlow || {};
