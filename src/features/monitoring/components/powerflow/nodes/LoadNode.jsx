@@ -33,6 +33,7 @@ export function LoadNode({ data }) {
         <div
           className="text-fluid-xs"
           style={{
+            fontSize: "26px",
             fontFamily: "'Segoe UI', sans-serif",
             color: "#475569",
             lineHeight: 1.2,
@@ -43,6 +44,7 @@ export function LoadNode({ data }) {
         <div
           className="text-fluid-lg"
           style={{
+            fontSize: "35px",
             fontWeight: 700,
             fontFamily: "'Bricolage Grotesque', 'Segoe UI', sans-serif",
             color: "#059669",

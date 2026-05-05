@@ -33,7 +33,7 @@ export function SourceNode({ data }) {
         }}
         draggable={false}
       />
-      <div className="flex flex-col mb-[70px]">
+      <div className="flex flex-col mb-[62px]">
         <span
           className="text-fluid-base"
           style={{
@@ -48,6 +48,7 @@ export function SourceNode({ data }) {
         <span
           className="text-fluid-base"
           style={{
+            fontSize: "28px",
             fontFamily: "'Segoe UI', sans-serif",
             color: "#1f2937",
             lineHeight: 1.3,
