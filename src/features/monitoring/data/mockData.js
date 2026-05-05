@@ -162,8 +162,6 @@ export const mockMonitoring = {
     { key: "carbon", label: "Carbon Powder Redu", value: 50, unit: "kg", delta: 19.99, progress: 78 },
   ],
   airQuality: [
-    { key: "pm1", label: "PM-1.0", unit: "ug/m3", value: 500, threshold: "< 300" },
-    { key: "pm25", label: "PM-2.5", unit: "ug/m3", value: 500, threshold: "< 300" },
     { key: "pm10", label: "PM-10", unit: "ug/m3", value: 500, threshold: "< 300" },
     { key: "humidity", label: "HUMIDITY", unit: "\u00b0C | \u00b0F", value: 50, sub: "Wind: 11 km/h" },
   ],

@@ -149,9 +149,10 @@
   .monitoring-grid {
     display: grid;
     grid-template-columns: 253fr 877fr 335fr;
-    grid-template-rows: 201fr 463fr 264fr;
+    grid-template-rows: 85fr 116fr 463fr 264fr;
     grid-template-areas:
       "gen     savings  air"
+      "gen     savings  fleet"
       "emis    pflow    fleet"
       "charts  charts   charts";
     gap: 12px;

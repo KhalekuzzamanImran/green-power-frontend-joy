@@ -59,7 +59,7 @@ function AirQualityCard({ data }) {
 export function AirQualityGrid() {
   const { data } = useMonitoringData();
   return (
-    <div className="kpi-stack grid h-full min-h-0 min-w-0 grid-cols-2 grid-rows-2 gap-2">
+    <div className="kpi-stack grid h-full min-h-0 min-w-0 grid-cols-2 grid-rows-1 gap-2">
       {data.airQuality.map((aq) => (
         <AirQualityCard key={aq.key} data={aq} />
       ))}
