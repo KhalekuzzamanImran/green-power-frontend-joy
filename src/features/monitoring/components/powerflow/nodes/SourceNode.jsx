@@ -61,7 +61,7 @@ export function SourceNode({ data }) {
         type="source"
         position={Position.Right}
         id="source-right"
-        style={{ opacity: 0, pointerEvents: "none" }}
+        style={{ top: "60%", opacity: 0, pointerEvents: "none" }}
       />
     </div>
   );

@@ -20,7 +20,7 @@ export function LoadNode({ data }) {
         type="target"
         position={Position.Left}
         id="target-left"
-        style={{ opacity: 0, pointerEvents: "none", marginRight: "-120px" }}
+        style={{ opacity: 0, pointerEvents: "none", marginRight: "-120px", top: "60%" }}
       />
 
       {/* Total Load label + value — top right */}
