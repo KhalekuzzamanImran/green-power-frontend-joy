@@ -75,7 +75,8 @@ export function useDayLoadQuery() {
   });
 
   const isLoading = devicesLoading || queries.some((q) => q.isLoading);
-  const error = queries.find((q) => q.error)?.error ?? null;
+  const allFailed = queries.length > 0 && queries.every((q) => q.isError);
+  const error = allFailed ? queries.find((q) => q.error)?.error : null;
 
   // Merge all device responses into a unified time-series
   const { chartData, summaries } = useMemo(() => {
