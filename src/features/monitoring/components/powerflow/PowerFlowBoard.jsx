@@ -3,6 +3,7 @@ import { ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
 import { useMonitoringData } from "../../hooks/useMonitoringData";
+import { usePvTelemetry } from "../../hooks/usePvTelemetry";
 import { buildFlowGraph } from "./telemetryUtils";
 import { TopStatStrip } from "./TopStatStrip";
 import { InverterSelector } from "./InverterSelector";
@@ -61,10 +62,29 @@ export function PowerFlowBoard() {
   const { powerFlow } = data;
   const chartRef = useRef(null);
 
-  const { nodes, edges } = useMemo(
-    () => buildFlowGraph(powerFlow),
-    [powerFlow]
-  );
+  // Hook into live PV telemetry from WebSocket
+  const { pvKw, pvStatus } = usePvTelemetry();
+
+  // Merge live PV data into the existing powerFlow structure
+  const mergedPowerFlow = useMemo(() => {
+    if (!powerFlow) return null;
+    return {
+      ...powerFlow,
+      sources: {
+        ...powerFlow.sources,
+        pv: {
+          ...powerFlow.sources.pv,
+          kw: pvKw,
+          status: pvStatus,
+        },
+      },
+    };
+  }, [powerFlow, pvKw, pvStatus]);
+
+  const { nodes, edges } = useMemo(() => {
+    if (!mergedPowerFlow) return { nodes: [], edges: [] };
+    return buildFlowGraph(mergedPowerFlow);
+  }, [mergedPowerFlow]);
 
   return (
     <div
