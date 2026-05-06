@@ -15,8 +15,9 @@ const DevicesContext = createContext(null);
  *   - isLoading        — true while the initial fetch is in-flight
  *   - error            — error object if the fetch failed
  *   - getDeviceById    — helper: (id) => device | undefined
- *   - getDevicesByType — helper: (type) => device[]   e.g. "Solar", "Grid"
+ *   - getDevicesByType — helper: (type) => device[]   e.g. "Photovoltaic", "Grid", "BESS", "DG"
  *   - getDeviceByName  — helper: (name) => device | undefined
+ *   - getDeviceByCode  — helper: (code) => device | undefined  e.g. "DEVICE_CODE_001"
  *   - refetch          — manually re-fetch devices
  */
 export function DevicesProvider({ children }) {
@@ -39,6 +40,11 @@ export function DevicesProvider({ children }) {
     [devices],
   );
 
+  const getDeviceByCode = useCallback(
+    (code) => devices.find((d) => d.code === code),
+    [devices],
+  );
+
   const value = useMemo(
     () => ({
       devices,
@@ -48,8 +54,9 @@ export function DevicesProvider({ children }) {
       getDeviceById,
       getDevicesByType,
       getDeviceByName,
+      getDeviceByCode,
     }),
-    [devices, isLoading, error, refetch, getDeviceById, getDevicesByType, getDeviceByName],
+    [devices, isLoading, error, refetch, getDeviceById, getDevicesByType, getDeviceByName, getDeviceByCode],
   );
 
   return (

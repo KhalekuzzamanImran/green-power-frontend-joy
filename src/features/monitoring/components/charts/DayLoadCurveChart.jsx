@@ -83,7 +83,7 @@ function ChartSkeleton() {
 }
 
 export function DayLoadCurveChart() {
-  const { chartData, summaries, isLoading, error } = useDayLoadQuery();
+  const { chartData, isLoading, error } = useDayLoadQuery();
 
   const hasData = chartData.length > 0;
 
@@ -96,8 +96,9 @@ export function DayLoadCurveChart() {
         if (pt[s.key] > maxVal) maxVal = pt[s.key];
       }
     }
-    const ceil = Math.ceil(maxVal / 100) * 100 || 100;
-    return [0, ceil];
+    // Add 20% padding at the top so the curves don't hit the ceiling,
+    // avoiding the old rounding to 100 which made small values look flat.
+    return [0, maxVal === 0 ? 100 : maxVal * 1.2];
   }, [chartData]);
 
   // Determine which series actually have data to show in legend
@@ -106,18 +107,8 @@ export function DayLoadCurveChart() {
     return SERIES.filter((s) => chartData.some((pt) => pt[s.key] > 0));
   }, [chartData]);
 
-  // Build a subtitle from summaries
-  const subtitle = useMemo(() => {
-    const parts = [];
-    for (const s of SERIES) {
-      if (summaries[s.key]?.generated) {
-        parts.push(
-          `${s.label}: ${summaries[s.key].generated.toLocaleString(undefined, { maximumFractionDigits: 1 })} kWh`,
-        );
-      }
-    }
-    return parts.length ? parts.join(" · ") : "Power mix across all sources";
-  }, [summaries]);
+  // Subtitle: static since the new chart-data API has no summary object
+  const subtitle = "Power mix across all sources — today 00:00 to now";
 
   return (
     <div className="monitoring-card relative flex h-full min-h-0 min-w-0 flex-col px-4 pt-3 pb-2">
@@ -160,7 +151,7 @@ export function DayLoadCurveChart() {
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={chartData}
-              margin={{ top: 20, right: 10, left: -20, bottom: 0 }}
+              margin={{ top: 20, right: 25, left: 25, bottom: 5 }}
             >
               <defs>
                 {SERIES.map((s) => (

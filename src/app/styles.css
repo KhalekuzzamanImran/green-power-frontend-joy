@@ -74,27 +74,7 @@
       radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), rgba(222, 231, 242, 0.72));
   }
 
-  .login-tech-shell::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 12% 16%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 28%),
-      radial-gradient(circle at 18% 42%, rgba(186, 198, 219, 0.22), rgba(186, 198, 219, 0) 24%);
-    pointer-events: none;
-  }
 
-  .login-tech-shell::after {
-    content: "8";
-    position: absolute;
-    left: -2rem;
-    top: -3.5rem;
-    font-size: min(56vw, 42rem);
-    line-height: 1;
-    font-weight: 800;
-    color: rgba(156, 170, 193, 0.11);
-    pointer-events: none;
-  }
 
   .login-grid-floor {
     position: absolute;
