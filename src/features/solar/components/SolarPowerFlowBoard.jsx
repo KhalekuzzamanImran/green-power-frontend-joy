@@ -7,6 +7,7 @@ import { SolarSourceNode } from "./powerflow/nodes/SolarSourceNode";
 import { SolarEldcNode } from "./powerflow/nodes/SolarEldcNode";
 import { SolarLoadNode } from "./powerflow/nodes/SolarLoadNode";
 import { AnimatedFlowEdge } from "./powerflow/edges/AnimatedFlowEdge";
+import { usePvTelemetry } from "../../monitoring/hooks/usePvTelemetry";
 
 /* ── LAYOUT & UTILS ────────────────────────────────────────── */
 
@@ -49,7 +50,7 @@ function buildSolarFlowGraph(flowData) {
         nodeKey: "pv",
         label: pv.label || "PV",
         kw: pv.kw ?? 0,
-        status: "online",
+        status: pv.status ?? "online",
         direction: "forward",
       },
     },
@@ -74,6 +75,7 @@ function buildSolarFlowGraph(flowData) {
 
   const edges = EDGE_DEFS.map((def) => {
     const sourceKw = def.sourceKey === "pv" ? (pv.kw ?? 0) : (loads.kw ?? 0);
+    const sourceStatus = def.sourceKey === "pv" ? (pv.status ?? "online") : "online";
     return {
       id: def.id,
       source: def.source,
@@ -83,7 +85,7 @@ function buildSolarFlowGraph(flowData) {
       type: "animatedFlow",
       data: {
         colorKey: def.colorKey,
-        status: "online",
+        status: sourceStatus,
         kw: sourceKw,
         direction: "forward",
       },
@@ -138,10 +140,22 @@ function FitViewOnResize({ containerRef }) {
 
 export function SolarPowerFlowBoard() {
   const chartRef = useRef(null);
+  const { pvKw, pvStatus } = usePvTelemetry();
+
+  const flowData = useMemo(() => {
+    return {
+      ...solarPowerFlow,
+      pv: {
+        ...solarPowerFlow.pv,
+        kw: pvKw,
+        status: pvStatus,
+      },
+    };
+  }, [pvKw, pvStatus]);
 
   const { nodes, edges } = useMemo(
-    () => buildSolarFlowGraph(solarPowerFlow),
-    []
+    () => buildSolarFlowGraph(flowData),
+    [flowData]
   );
 
   return (
