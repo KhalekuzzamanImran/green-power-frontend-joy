@@ -32,7 +32,7 @@ function getCurrentUTCHour() {
 
 const METRIC_KEYS = "POWER_PHASE_A,POWER_PHASE_B,POWER_PHASE_C";
 const BUCKET = "1h";
-const LIMIT = 300;
+const LIMIT = 3000;
 
 /**
  * Fetches the solar generation chart data from the API for the
